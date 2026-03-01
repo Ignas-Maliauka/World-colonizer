@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6805641764373594084}
   - component: {fileID: -8823606911540295556}
   - component: {fileID: -6308346688074082651}
+  - component: {fileID: -7969824636291291610}
   - component: {fileID: 3771583158559064405}
   - component: {fileID: 4063266573332132807}
   - component: {fileID: 6387537109046332158}
@@ -152,7 +153,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b725eebbed45f7e4ba16bc10fbfc15f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputController
-  playerController: {fileID: 6805641764373594084}
+--- !u!114 &-7969824636291291610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6538096420045515932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a39542907cd4e14f9c636d114a97c74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerClientController
+  cameraPositionZ: -10
 --- !u!114 &3771583158559064405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,6 +206,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   playerController: {fileID: 6805641764373594084}
   playerInput: {fileID: -8823606911540295556}
+  playerClientController: {fileID: -7969824636291291610}
 --- !u!114 &6387537109046332158
 MonoBehaviour:
   m_ObjectHideFlags: 0

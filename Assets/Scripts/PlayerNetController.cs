@@ -6,11 +6,14 @@ public class PlayerNetController : NetworkBehaviour
 {
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerInput playerInput;
+    [SerializeField] private PlayerClientController playerClientController;
+
     public override void OnNetworkSpawn()
     {
         if (!IsOwner)
         {
             playerInput.enabled = false;
+            playerClientController.enabled = false;
         }
         if (!IsServer)
         {
@@ -30,5 +33,6 @@ public class PlayerNetController : NetworkBehaviour
             return;
         }
         UpdateInputServerRpc(playerController.moveInput);
+
     }
 }
