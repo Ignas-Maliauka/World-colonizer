@@ -3,18 +3,17 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    PlayerInput playerInput;
-    Vector2 moveInput;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        playerInput = GetComponent<PlayerInput>();
-    }
-
-    // Update is called once per frame
+    public Vector2 moveInput;
     void Update()
     {
-        moveInput = playerInput.actions["Move"].ReadValue<Vector2>();
+        movePlayer(moveInput);
+    }
+    public void movePlayer(Vector2 moveInput)
+    {
         transform.Translate(moveInput * Time.deltaTime * 5f);
+    }
+    public void moveInputSet(Vector2 input)
+    {
+        moveInput = input;
     }
 }
