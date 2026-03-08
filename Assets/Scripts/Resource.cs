@@ -4,4 +4,5 @@ public class Resource : ScriptableObject
 {
     public string resourceName;
     public Sprite sprite;
+    public int count;
 }
