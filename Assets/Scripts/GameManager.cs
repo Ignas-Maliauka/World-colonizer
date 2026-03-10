@@ -2,15 +2,20 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public BuildItem focusBuild;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    //private void Update()
+    //{
+    //    //Touch touch = Input.GetTouch(0);
+    //    if(touch.phase == TouchPhase.Began)
+    //        Debug.Log("Touch detected at position: " + touch.position);
+    //    while (focusBuild != null)
+    //    {
+            
+    //    }
+    //}
+    //public void SetFocusBuild(BuildItem build)
+    //{
+    //    focusBuild = build;
+    //}
 }

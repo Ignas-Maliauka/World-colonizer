@@ -9,10 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: New Piskel4_3
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -1519225124, guid: f295ad2027203674ba913c0ec1f41557, type: 3}
+  m_Script: {fileID: 11500000, guid: 7c21709753207ee478271b28b08333ce, type: 3}
+  m_Name: Grass0
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceTile
+  m_Sprite: {fileID: -1769903119, guid: f295ad2027203674ba913c0ec1f41557, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -34,3 +34,5 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  resourceName: Grass 0
+  resourceType: 0

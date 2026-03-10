@@ -154,6 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b725eebbed45f7e4ba16bc10fbfc15f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputController
+  inputActionMap: {fileID: -944628639613478452, guid: 9555be759aa084f47b5709c912508355, type: 3}
 --- !u!114 &-7969824636291291610
 MonoBehaviour:
   m_ObjectHideFlags: 0
