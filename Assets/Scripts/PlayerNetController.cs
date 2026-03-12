@@ -7,6 +7,8 @@ public class PlayerNetController : NetworkBehaviour
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private PlayerClientController playerClientController;
+    [SerializeField] private PlayerInputController playerInputController;
+
 
     public override void OnNetworkSpawn()
     {
@@ -14,6 +16,7 @@ public class PlayerNetController : NetworkBehaviour
         {
             playerInput.enabled = false;
             playerClientController.enabled = false;
+            playerInputController.enabled = false;
         }
         if (!IsServer)
         {

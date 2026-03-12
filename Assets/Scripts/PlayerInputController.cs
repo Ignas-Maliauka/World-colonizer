@@ -10,21 +10,23 @@ public class PlayerInputController : MonoBehaviour
     GameManager gameManager;
     InputAction moveAction;
     InputAction touchAction;
+    InputAction jumpAction;
     void Start()
     {
         gameManager = GameObject.Find("Game Manager").GetComponent<GameManager>();
-        inputActionMap.Enable();
         moveAction = inputActionMap.FindAction("Move");
         touchAction = inputActionMap.FindAction("Touch");
-        moveAction.Enable();
-        touchAction.Enable();
+        jumpAction = inputActionMap.FindAction("jump");
         playerController = GetComponent<PlayerController>();
     }
     void Update()
     {
+
         playerController.moveInput = moveAction.ReadValue<Vector2>();
         TouchState pos = touchAction.ReadValue<TouchState>();
-        if(pos.position != Vector2.zero)
-            Debug.Log("Touch detected at position: " + pos);
+        if(jumpAction.triggered)
+        {
+            Debug.Log("Jump triggered");
+        }
     }
 }
