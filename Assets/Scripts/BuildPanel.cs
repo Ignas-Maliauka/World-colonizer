@@ -4,17 +4,27 @@ using UnityEngine.UI;
 public class BuildPanel : MonoBehaviour
 {
     public BuildItem buildData;
+    private GameManager gameManager;
     void Start()
     {
-        if(buildData != null)
+        gameManager = GameObject.Find("Game Manager").GetComponent<GameManager>();
+        if (buildData != null)
         {
             transform.GetComponent<Image>().sprite = buildData.sprite;
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void updateFocusBuild()
     {
-        
+        gameManager.updateFocusBuild(this);
+    }
+    public void selectPanel()
+    {
+        transform.parent.GetComponent<Image>().enabled = true;
+    }
+    public void deselectPanel()
+    {
+        transform.parent.GetComponent<Image>().enabled = false;
+
     }
 }

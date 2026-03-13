@@ -19,4 +19,5 @@ public enum BuildCategory
     Logistics,
     Military,
     Research,
+    None
 }

@@ -1,21 +1,65 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public BuildItem focusBuild;
+    public BuildPanel selectedPanel;
+    public BuildCategory selectedCategory;
+    public BuildCategoryPanel selectedCategoryPanel;
+    public GameObject buildPanel;
+    private GameObject previousSelectedCategory;
 
-    //private void Update()
-    //{
-    //    //Touch touch = Input.GetTouch(0);
-    //    if(touch.phase == TouchPhase.Began)
-    //        Debug.Log("Touch detected at position: " + touch.position);
-    //    while (focusBuild != null)
-    //    {
-            
-    //    }
-    //}
-    //public void SetFocusBuild(BuildItem build)
-    //{
-    //    focusBuild = build;
-    //}
+
+    public void updateFocusBuild(BuildPanel panel)
+    {
+        if(selectedPanel == panel)
+        {
+            selectedPanel = null;
+            focusBuild = null;
+            panel.deselectPanel();
+        }
+        else
+        {
+            if(selectedPanel != null)
+            {
+                selectedPanel.deselectPanel();
+            }
+            selectedPanel = panel;
+            focusBuild = panel.buildData;
+            panel.selectPanel();
+        }
+    }
+    public void updateCategory(BuildCategoryPanel panel)
+    {
+        if(selectedCategory != panel.category)
+        {
+            if(selectedCategoryPanel != null)
+            {
+                selectedCategoryPanel.deselectPanel();
+            }
+            updateCategoryPanel(panel.category);
+            selectedCategory = panel.category;
+            panel.selectPanel();
+            selectedCategoryPanel = panel;
+        }
+    }
+    private void updateCategoryPanel(BuildCategory category)
+    {
+        Transform foundCategory = buildPanel.transform.Find(category.ToString());
+        if(foundCategory != null)
+        {
+            if(previousSelectedCategory != null)
+            {
+                previousSelectedCategory.SetActive(false);
+            }
+            foundCategory.gameObject.SetActive(true);
+            previousSelectedCategory = foundCategory.gameObject;
+        }
+        else
+        {
+            Exception ex = new Exception("Category not found: " + category.ToString());
+            Debug.LogException(ex);
+        }
+    }
 }
