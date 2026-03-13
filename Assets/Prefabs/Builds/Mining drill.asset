@@ -15,6 +15,7 @@ MonoBehaviour:
   category: 0
   buildName: Mining drill
   sprite: {fileID: -2182124076254010665, guid: c0c76fdd340904440869d74049fcffe5, type: 3}
+  prefab: {fileID: 4469789311268524106, guid: 6d44ccfd0843cd340a4b08b61249380a, type: 3}
   description: Gathers resources
   buildTime: 1
   buildHealth: 100

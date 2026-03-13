@@ -9,11 +9,14 @@ public class GameManager : MonoBehaviour
     private BuildCategoryPanel selectedCategoryPanel;
     public GameObject buildPanel;
     private GameObject previousSelectedCategory;
-
-
+    private GridPlacement gridSystem;
+    void Start()
+    {
+        gridSystem = GetComponent<GridPlacement>();
+    }
     public void updateFocusBuild(BuildPanel panel)
     {
-        if(selectedPanel == panel)
+        if (selectedPanel == panel)
         {
             selectedPanel = null;
             focusBuild = null;
@@ -21,7 +24,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            if(selectedPanel != null)
+            if (selectedPanel != null)
             {
                 selectedPanel.deselectPanel();
             }
@@ -29,12 +32,13 @@ public class GameManager : MonoBehaviour
             focusBuild = panel.buildData;
             panel.selectPanel();
         }
+        gridSystem.changedBuildFocus();
     }
     public void updateCategory(BuildCategoryPanel panel)
     {
-        if(selectedCategory != panel.category)
+        if (selectedCategory != panel.category)
         {
-            if(selectedCategoryPanel != null)
+            if (selectedCategoryPanel != null)
             {
                 selectedCategoryPanel.deselectPanel();
             }
@@ -42,14 +46,17 @@ public class GameManager : MonoBehaviour
             selectedCategory = panel.category;
             panel.selectPanel();
             selectedCategoryPanel = panel;
+
+
+            gridSystem.changedBuildFocus();
         }
     }
     private void updateCategoryPanel(BuildCategory category)
     {
         Transform foundCategory = buildPanel.transform.Find(category.ToString());
-        if(foundCategory != null)
+        if (foundCategory != null)
         {
-            if(previousSelectedCategory != null)
+            if (previousSelectedCategory != null)
             {
                 previousSelectedCategory.SetActive(false);
             }

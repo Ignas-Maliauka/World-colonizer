@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 
@@ -7,13 +8,15 @@ public class PlayerInputController : MonoBehaviour
     [SerializeField]
     InputActionAsset inputActionMap;
     PlayerController playerController;
-    GameManager gameManager;
+    GameObject gameManager;
     InputAction moveAction;
     InputAction touchAction;
     InputAction jumpAction;
+    GridPlacement placementSystem;
     void Start()
     {
-        gameManager = GameObject.Find("Game Manager").GetComponent<GameManager>();
+        gameManager = GameObject.Find("Game Manager");
+        placementSystem = gameManager.GetComponent<GridPlacement>();
         moveAction = inputActionMap.FindAction("Move");
         touchAction = inputActionMap.FindAction("Touch");
         jumpAction = inputActionMap.FindAction("jump");
@@ -23,10 +26,27 @@ public class PlayerInputController : MonoBehaviour
     {
 
         playerController.moveInput = moveAction.ReadValue<Vector2>();
-        TouchState pos = touchAction.ReadValue<TouchState>();
-        if(jumpAction.triggered)
+        TouchState touch = touchAction.ReadValue<TouchState>();
+
+        if (jumpAction.triggered)
         {
             Debug.Log("Jump triggered");
         }
+
+
+        if (EventSystem.current.IsPointerOverGameObject())
+        {
+
+            return;
+        }
+        if (touch.isPrimaryTouch)
+        {
+            Vector3 worldPos = Camera.main.ScreenToWorldPoint(
+                new Vector3(touch.position.x, touch.position.y, -1)
+            );
+            placementSystem.placeObject(worldPos);
+        }
+
     }
+
 }

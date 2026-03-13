@@ -6,6 +6,7 @@ public class BuildItem : ScriptableObject
     public BuildCategory category;
     public string buildName;
     public Sprite sprite;
+    public GameObject prefab;
     public string description;
     public Dictionary<Resource, int> cost;
     public float buildTime;

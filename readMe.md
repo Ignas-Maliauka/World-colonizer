@@ -1,6 +1,6 @@
-What needs to be done
+* What needs to be done
 Proper tiles
-Build menu slide
-Build menu icons
-Build grid snapping
-Touch controls
+Build menu slide - simple turn on and off, maybe add some animation?
+Build menu icons - done
+Build grid snapping - done
+Touch controls - mostly done, maybe do something about joystick?

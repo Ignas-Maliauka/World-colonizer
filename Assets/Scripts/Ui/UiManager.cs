@@ -7,7 +7,13 @@ public class UiManager : MonoBehaviour
     [SerializeField] private GameObject buildButtonToOpen;
     [SerializeField] private GameObject buildButtonToClose;
 
+
+    private GridPlacement gridSystem;
     public bool buildMenuOpen = false;
+    private void Start()
+    {
+        gridSystem = GetComponent<GridPlacement>();
+    }
     public void toggleBuildMenu()
     {
         buildMenuOpen = !buildMenuOpen;
@@ -22,6 +28,7 @@ public class UiManager : MonoBehaviour
             buildButtonToOpen.SetActive(true);
             buildButtonToClose.SetActive(false);
         }
+        gridSystem.changedBuildFocus();
     }
 
 
