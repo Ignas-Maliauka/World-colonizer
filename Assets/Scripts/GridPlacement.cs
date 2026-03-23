@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GridPlacement : MonoBehaviour
@@ -9,22 +11,49 @@ public class GridPlacement : MonoBehaviour
     {
         gameManager = GetComponent<GameManager>();
     }
+    public bool tryBuild(Vector3 worldPos, PlayerInventory playerInventory)
+    {
+        if (gameManager.focusBuild == null)
+        {
+            return false;
+        }
+        List<Resource> resourceReduction = new List<Resource>();
+        foreach (KeyValuePair<Resource, int> resourceBuildCost in gameManager.focusBuild.cost)
+        {
+            int playerResourceAmount;
+            try
+            {
+                playerResourceAmount = playerInventory.resources.Find(x => x == resourceBuildCost.Key).amount;
+            }
+            catch
+            {
+                Debug.Log("Player does not have resource: " + resourceBuildCost.Key.resourceName);
+                return false;
+            }
+            if (resourceBuildCost.Value > playerResourceAmount)
+            {
+                return false;
+            }
+            resourceReduction.Add(resourceBuildCost.Key);
+            resourceReduction.Last().amount = resourceBuildCost.Value;
+        }
+        playerInventory.removeResource(resourceReduction);
+        placeObject(worldPos);
+        return true;
+    }
     public void placeObject(Vector3 worldPos)
     {
-        if (gameManager.focusBuild != null && objectToPlace != null)
+        if (objectToPlace != null)
         {
             Vector3Int gridPos = grid.WorldToCell(worldPos);
             objectToPlace.transform.position = grid.GetCellCenterLocal(gridPos);
         }
-        else if (gameManager.focusBuild != null)
+        else
         {
             Vector3Int gridPos = grid.WorldToCell(worldPos);
             objectToPlace = Instantiate(gameManager.focusBuild.prefab, grid.GetCellCenterLocal(gridPos), Quaternion.Euler(Vector3.zero));
         }
-        else
-        {
-            return;
-        }
+
     }
     public void changedBuildFocus()
     {

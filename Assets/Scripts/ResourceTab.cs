@@ -31,7 +31,7 @@ public class ResourceTab : MonoBehaviour
             {
                 transform.GetChild(i).gameObject.SetActive(true);
                 transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().sprite = playerInventory.resources[i].sprite;
-                transform.GetChild(i).transform.GetChild(0).GetComponent<TextMeshPro>().text = playerInventory.resources[i].count.ToString();
+                transform.GetChild(i).transform.GetChild(0).GetComponent<TextMeshPro>().text = playerInventory.resources[i].amount.ToString();
 
             }
             for (int i = 7; i >= resourceDifferences; i--)
@@ -39,13 +39,6 @@ public class ResourceTab : MonoBehaviour
                 transform.GetChild(i).gameObject.SetActive(false);
             }
         }
-        playerInventory.resources.ForEach(resource =>
-        {
-            if(resource != null)
-            {
-                Debug.Log("Resource: " + resource.name);
-            }
-        });
     }
 
 

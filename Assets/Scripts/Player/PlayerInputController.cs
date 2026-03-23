@@ -13,6 +13,7 @@ public class PlayerInputController : MonoBehaviour
     InputAction touchAction;
     InputAction jumpAction;
     GridPlacement placementSystem;
+    PlayerInventory inventory;
     void Start()
     {
         gameManager = GameObject.Find("Game Manager");
@@ -21,6 +22,7 @@ public class PlayerInputController : MonoBehaviour
         touchAction = inputActionMap.FindAction("Touch");
         jumpAction = inputActionMap.FindAction("jump");
         playerController = GetComponent<PlayerController>();
+        inventory = GetComponent<PlayerInventory>();
     }
     void Update()
     {
@@ -44,7 +46,8 @@ public class PlayerInputController : MonoBehaviour
             Vector3 worldPos = Camera.main.ScreenToWorldPoint(
                 new Vector3(touch.position.x, touch.position.y, -1)
             );
-            placementSystem.placeObject(worldPos);
+
+            bool result = placementSystem.tryBuild(worldPos, inventory);
         }
 
     }

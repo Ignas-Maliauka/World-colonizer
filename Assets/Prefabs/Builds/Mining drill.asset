@@ -19,3 +19,6 @@ MonoBehaviour:
   description: Gathers resources
   buildTime: 1
   buildHealth: 100
+  costList:
+  - resource: {fileID: 11400000, guid: 0125e6712f99ed14db834eaba7078c01, type: 2}
+    amount: 0
