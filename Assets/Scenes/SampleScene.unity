@@ -9160,6 +9160,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Resource Icon
       objectReference: {fileID: 0}
+    - target: {fileID: 8985348409598034130, guid: b239a262c15f5944ebd143818cc86e02, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
