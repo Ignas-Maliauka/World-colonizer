@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class BuildCategoryPanel : MonoBehaviour
 {
-    public BuildCategory category;
+    public Categories category;
     private GameManager gameManager;
     void Start()
     {

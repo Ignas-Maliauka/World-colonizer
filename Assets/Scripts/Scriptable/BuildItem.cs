@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewBuild", menuName = "New Build")]
 public class BuildItem : ScriptableObject
 {
-    public BuildCategory category;
+    public Categories category;
     public string buildName;
     public Sprite sprite;
     public GameObject prefab;
@@ -29,7 +29,7 @@ public class BuildItem : ScriptableObject
         }
     }
     
-
+   
 
 
 
@@ -40,13 +40,14 @@ public struct CostEntry
     public Resource resource;
     public int amount;
 }
-public enum BuildCategory
+public enum Categories
 {
     Gathering,
     Production,
-    Storage,
     Logistics,
-    Military,
-    Research,
+    Defense,
+    Upgrades,
+    Worker,
+    Power,
     None
 }

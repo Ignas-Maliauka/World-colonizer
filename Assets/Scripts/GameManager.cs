@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public BuildItem focusBuild;
     private BuildPanel selectedPanel;
-    public BuildCategory selectedCategory = BuildCategory.None;
+    public Categories selectedCategory = Categories.None;
     private BuildCategoryPanel selectedCategoryPanel;
     public GameObject buildPanel;
     private GameObject previousSelectedCategory;
@@ -51,7 +51,7 @@ public class GameManager : MonoBehaviour
             gridSystem.changedBuildFocus();
         }
     }
-    private void updateCategoryPanel(BuildCategory category)
+    private void updateCategoryPanel(Categories category)
     {
         Transform foundCategory = buildPanel.transform.Find(category.ToString());
         if (foundCategory != null)
