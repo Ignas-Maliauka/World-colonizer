@@ -1,5 +1,5 @@
 * What needs to be done
-Proper tiles
+Proper tiles - now all i need is always more
 Build menu slide - simple turn on and off, maybe add some animation?
 Build menu icons - done
 Build grid snapping - done

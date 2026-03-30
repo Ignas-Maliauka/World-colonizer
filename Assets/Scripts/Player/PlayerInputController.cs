@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Tilemaps;
 
 public class PlayerInputController : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class PlayerInputController : MonoBehaviour
     InputAction moveAction;
     InputAction touchAction;
     InputAction jumpAction;
+    Tilemap tilemap;
     GridPlacement placementSystem;
     PlayerInventory inventory;
     void Start()
@@ -23,6 +25,7 @@ public class PlayerInputController : MonoBehaviour
         jumpAction = inputActionMap.FindAction("jump");
         playerController = GetComponent<PlayerController>();
         inventory = GetComponent<PlayerInventory>();
+        tilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
     }
     void Update()
     {
@@ -46,7 +49,15 @@ public class PlayerInputController : MonoBehaviour
             Vector3 worldPos = Camera.main.ScreenToWorldPoint(
                 new Vector3(touch.position.x, touch.position.y, -1)
             );
+            Vector3Int cell = tilemap.WorldToCell(worldPos);
+            ResourceTileData tileData;
 
+            bool found = gameManager.GetComponent<GridData>().dataMap.TryGetValue(cell, out tileData);
+
+            if (found)
+            {
+                InformationPanel.instance.updateInformation($"Resource type: {tileData.type}\nEfficiency: {tileData.efficiency} units");
+            }
             bool result = placementSystem.tryBuild(worldPos, inventory);
         }
 

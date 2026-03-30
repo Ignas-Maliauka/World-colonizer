@@ -4,15 +4,15 @@ using UnityEngine.Tilemaps;
 [CreateAssetMenu]
 public class ResourceTile : Tile
 {
-    public string resourceName;
-    public ResourceType resourceType;
-
+    public ResourceType resourceType = ResourceType.Other;
+    public float resourceEfficiency = 0;
 }
+
 public enum ResourceType
 {
-    Grass,
     Sand,
     Metal,
     Stone,
-    Coal
+    Coal,
+    Other
 }
