@@ -8,7 +8,7 @@ public class PlayerNetController : NetworkBehaviour
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private PlayerClientController playerClientController;
     [SerializeField] private PlayerInputController playerInputController;
-
+    
 
     public override void OnNetworkSpawn()
     {
