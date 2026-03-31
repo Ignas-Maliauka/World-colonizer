@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using Unity.Services.Authentication;
@@ -6,9 +7,9 @@ using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
 using UnityEngine;
 
-public static class LobbyManager
+public class LobbyManager
 {
-    public static async void InitializeServices()
+    public static async Task InitializeServices()
     {
         await UnityServices.InitializeAsync();
 
@@ -17,8 +18,13 @@ public static class LobbyManager
             await AuthenticationService.Instance.SignInAnonymouslyAsync();
         }
     }
-    public static async void StartHostWithRelay(int maxPlayers)
+    public static async Task StartHostWithRelay(int maxPlayers)
     {
+        if (NetworkManager.Singleton == null)
+        {
+            Debug.LogError("NetworkManager is missing!");
+            return;
+        }
         Allocation allocation = await RelayService.Instance.CreateAllocationAsync(maxPlayers);
 
         string joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
@@ -34,7 +40,7 @@ public static class LobbyManager
             allocation.Key,
             allocation.ConnectionData
         );
-
+        Debug.Log("Starting Host...");
         NetworkManager.Singleton.StartHost();
     }
 

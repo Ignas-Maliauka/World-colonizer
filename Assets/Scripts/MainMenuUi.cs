@@ -1,5 +1,10 @@
+using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Windows;
 
 public class MainMenuUi : MonoBehaviour
 {
@@ -19,7 +24,11 @@ public class MainMenuUi : MonoBehaviour
     [SerializeField] private TextMeshProUGUI passwordHost;
     [SerializeField] private GameObject hostWaitPanel;
 
+    private async void Awake()
+    {
+        await LobbyManager.InitializeServices();
 
+    }
     public void goToMainScreen()
     {
         buttonControlls.SetActive(true);
@@ -62,19 +71,18 @@ public class MainMenuUi : MonoBehaviour
         joinWaitPanel.SetActive(true);
         try
         {
-            LobbyManager.InitializeServices();
             LobbyManager.StartClientWithRelay(hostCode.text);
         }
         catch (System.Exception e)
         {
             joinPanel.SetActive(true);
             joinWaitPanel.SetActive(false);
-            Debug.Log(e);
+            Debug.LogError(e);
             return;
         }
 
     }
-    public void tryHost()
+    public async void tryHost()
     {
         buttonControlls.SetActive(false);
         playGamePanel.SetActive(false);
@@ -82,21 +90,28 @@ public class MainMenuUi : MonoBehaviour
         joinPanel.SetActive(false);
 
         hostWaitPanel.SetActive(true);
+
+
+        string cleaned = new string(playerCount.text.Where(char.IsDigit).ToArray());
+
+        if (!int.TryParse(cleaned, out int maxPlayers))
+        {
+            Debug.LogError("Invalid player count");
+            return;
+        }
         try
         {
-            int maxPlayers = int.Parse(playerCount.text);
-            LobbyManager.InitializeServices();
-            LobbyManager.StartHostWithRelay(maxPlayers);
-
+            await LobbyManager.StartHostWithRelay(maxPlayers);
+            NetworkManager.Singleton.SceneManager.LoadScene("MainGame", LoadSceneMode.Single);
         }
         catch (System.Exception e)
         {
             hostPanel.SetActive(true);
-            hostWaitPanel.SetActive(false);
-            Debug.Log(e);
+            //hostWaitPanel.SetActive(false);
+            Debug.LogError(e);
             return;
         }
-        
+
     }
 
 }
