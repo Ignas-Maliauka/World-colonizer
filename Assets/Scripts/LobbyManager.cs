@@ -7,8 +7,9 @@ using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
 using UnityEngine;
 
-public class LobbyManager
+public static class LobbyManager
 {
+    public static string joinCode { get; private set; }
     public static async Task InitializeServices()
     {
         await UnityServices.InitializeAsync();
@@ -27,7 +28,7 @@ public class LobbyManager
         }
         Allocation allocation = await RelayService.Instance.CreateAllocationAsync(maxPlayers);
 
-        string joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
+        joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
 
         Debug.Log("Join Code: " + joinCode);
 
@@ -44,7 +45,7 @@ public class LobbyManager
         NetworkManager.Singleton.StartHost();
     }
 
-    public static async void StartClientWithRelay(string joinCode)
+    public static async Task StartClientWithRelay(string joinCode)
     {
         JoinAllocation allocation = await RelayService.Instance.JoinAllocationAsync(joinCode);
 

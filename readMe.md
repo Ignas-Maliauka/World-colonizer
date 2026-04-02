@@ -1,4 +1,4 @@
-* What needs to be done
+# What needs to be done
 Proper tiles - now all i need is always more
 Build menu slide - simple turn on and off, maybe add some animation?
 Build menu icons - done
@@ -9,3 +9,7 @@ Resource gathering
 Technology tree
 Resource usage
 lobby system
+
+
+# Known Bugs
+* Client movement seems to be interpolated for itself?

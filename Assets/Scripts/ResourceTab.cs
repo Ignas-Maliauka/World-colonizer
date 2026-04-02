@@ -1,22 +1,22 @@
-using NUnit.Framework;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ResourceTab : MonoBehaviour
 {
-    //IEnumerator Start()
-    //{
-    //    yield return new WaitUntil(() =>
-    //        NetworkManager.Singleton.LocalClient.PlayerObject != null);
-
-    //    player = NetworkManager.Singleton.LocalClient.PlayerObject.gameObject;
-    //    playerInventory = player.GetComponent<PlayerInventory>();
-    //    Debug.Log("Target player: " + player.name);
-    //}
+    public static ResourceTab instance;
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(instance);
+        }
+        else
+        {
+            instance = this;
+        }
+    }
 
     public void updateResources(List<Resource> resources)
     {

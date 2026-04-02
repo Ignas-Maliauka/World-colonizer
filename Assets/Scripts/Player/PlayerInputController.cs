@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -6,18 +7,24 @@ using UnityEngine.Tilemaps;
 
 public class PlayerInputController : MonoBehaviour
 {
-    [SerializeField]
-    InputActionAsset inputActionMap;
-    PlayerController playerController;
-    GameObject gameManager;
-    InputAction moveAction;
-    InputAction touchAction;
-    InputAction jumpAction;
-    Tilemap tilemap;
-    GridPlacement placementSystem;
-    PlayerInventory inventory;
+
+    [SerializeField] InputActionAsset inputActionMap;
+    [SerializeField] PlayerController playerController;
+    [SerializeField] GameObject gameManager;
+    [SerializeField] InputAction moveAction;
+    [SerializeField] InputAction touchAction;
+    [SerializeField] InputAction jumpAction;
+    [SerializeField] Tilemap tilemap;
+    [SerializeField] GridPlacement placementSystem;
+    [SerializeField] PlayerInventory inventory;
+    private bool initialized = false;
     void Start()
     {
+        StartCoroutine(initialisation());
+    }
+    IEnumerator initialisation()
+    {
+        yield return null; yield return null; yield return null;
         gameManager = GameObject.Find("Game Manager");
         placementSystem = gameManager.GetComponent<GridPlacement>();
         moveAction = inputActionMap.FindAction("Move");
@@ -26,10 +33,15 @@ public class PlayerInputController : MonoBehaviour
         playerController = GetComponent<PlayerController>();
         inventory = GetComponent<PlayerInventory>();
         tilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
+        initialized = true;
     }
     void Update()
     {
-
+        if(initialized == false)
+        {
+            return;
+        }
+        gameManager = GameObject.Find("Game Manager");
         playerController.moveInput = moveAction.ReadValue<Vector2>();
         TouchState touch = touchAction.ReadValue<TouchState>();
 

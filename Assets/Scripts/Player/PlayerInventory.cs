@@ -1,19 +1,24 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+
 public class PlayerInventory : MonoBehaviour
 {
     public List<Resource> resources = new List<Resource>();
+
     private ResourceTab resourceTab;
     void Start()
     {
-        resourceTab = GameObject.Find("Resource Tab").GetComponent<ResourceTab>();
+        StartCoroutine(initialisation());
+        resourceTab = ResourceTab.instance;
     }
 
-    void Update()
+    IEnumerator initialisation()
     {
-
+        yield return null; yield return null; yield return null;
+        //resourceTab = GameObject.Find("Resource Tab").GetComponent<ResourceTab>();
     }
     public bool addResource(Resource resource, int amount)
     {

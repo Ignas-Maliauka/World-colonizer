@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
@@ -57,11 +58,11 @@ public class MainMenuUi : MonoBehaviour
         hostPanel.SetActive(false);
         joinPanel.SetActive(true);
     }
-    public void quitGame()
+    public static void quitGame()
     {
         Application.Quit();
     }
-    public void tryJoinHost()
+    public async void tryJoinHost()
     {
         buttonControlls.SetActive(false);
         playGamePanel.SetActive(false);
@@ -69,11 +70,15 @@ public class MainMenuUi : MonoBehaviour
         joinPanel.SetActive(false);
 
         joinWaitPanel.SetActive(true);
+
+
+        string cleaned = new string(hostCode.text.Where(char.IsLetterOrDigit).ToArray());
         try
         {
-            LobbyManager.StartClientWithRelay(hostCode.text);
+            Debug.Log("Attempting to join host with code: " + cleaned + " lenght "+ cleaned.Length);
+            await LobbyManager.StartClientWithRelay(cleaned);
         }
-        catch (System.Exception e)
+        catch (Exception e)
         {
             joinPanel.SetActive(true);
             joinWaitPanel.SetActive(false);
@@ -104,7 +109,7 @@ public class MainMenuUi : MonoBehaviour
             await LobbyManager.StartHostWithRelay(maxPlayers);
             NetworkManager.Singleton.SceneManager.LoadScene("MainGame", LoadSceneMode.Single);
         }
-        catch (System.Exception e)
+        catch (Exception e)
         {
             hostPanel.SetActive(true);
             //hostWaitPanel.SetActive(false);
