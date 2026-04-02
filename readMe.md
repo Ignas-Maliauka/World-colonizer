@@ -8,7 +8,7 @@ Enemies
 Resource gathering
 Technology tree
 Resource usage
-lobby system
+lobby system - not using lobby but direct connection
 
 
 # Known Bugs

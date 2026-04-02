@@ -30,8 +30,6 @@ public static class LobbyManager
 
         joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
 
-        Debug.Log("Join Code: " + joinCode);
-
         var transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
 
         transport.SetRelayServerData(
@@ -41,7 +39,6 @@ public static class LobbyManager
             allocation.Key,
             allocation.ConnectionData
         );
-        Debug.Log("Starting Host...");
         NetworkManager.Singleton.StartHost();
     }
 
