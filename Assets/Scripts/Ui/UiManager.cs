@@ -53,4 +53,10 @@ public class UiManager : MonoBehaviour
 
         extraButtonsPanel.SetActive(true);
     }
+
+    public static void quitGame()
+    {
+        Debug.Log("Quitting game...");
+        Application.Quit();
+    }
 }

@@ -8,14 +8,13 @@ public class ResourceTab : MonoBehaviour
     public static ResourceTab instance;
     private void Awake()
     {
-        if (instance != null)
+        if (instance != null && instance != this)
         {
-            Destroy(instance);
+            Destroy(gameObject);
+            return;
         }
-        else
-        {
-            instance = this;
-        }
+
+        instance = this;
     }
 
     public void updateResources(List<Resource> resources)

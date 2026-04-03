@@ -8,17 +8,17 @@ public class PlayerInventory : MonoBehaviour
 {
     public List<Resource> resources = new List<Resource>();
 
-    private ResourceTab resourceTab;
+    public ResourceTab resourceTab;
     void Start()
     {
         StartCoroutine(initialisation());
-        resourceTab = ResourceTab.instance;
+        
     }
 
     IEnumerator initialisation()
     {
         yield return null; yield return null; yield return null;
-        //resourceTab = GameObject.Find("Resource Tab").GetComponent<ResourceTab>();
+        resourceTab = ResourceTab.instance;
     }
     public bool addResource(Resource resource, int amount)
     {

@@ -75,7 +75,7 @@ public class MainMenuUi : MonoBehaviour
         string cleaned = new string(hostCode.text.Where(char.IsLetterOrDigit).ToArray());
         try
         {
-            Debug.Log("Attempting to join host with code: " + cleaned + " lenght "+ cleaned.Length);
+            Debug.Log("Attempting to join host with code: " + cleaned + " lenght " + cleaned.Length);
             await LobbyManager.StartClientWithRelay(cleaned);
         }
         catch (Exception e)
@@ -101,8 +101,12 @@ public class MainMenuUi : MonoBehaviour
 
         if (!int.TryParse(cleaned, out int maxPlayers))
         {
-            Debug.LogError("Invalid player count");
+            Debug.LogError("Invalid player count text");
             return;
+        }
+        if (maxPlayers <= 0 || maxPlayers > 8)
+        {
+            Debug.LogError("Invalid player count. Needs to be between 1-8");
         }
         try
         {

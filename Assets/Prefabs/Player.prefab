@@ -180,6 +180,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputController
   inputActionMap: {fileID: -944628639613478452, guid: 9555be759aa084f47b5709c912508355, type: 3}
+  playerController: {fileID: 0}
+  gameManager: {fileID: 0}
+  moveAction:
+    m_Name: Move
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 3c7e63b4-30d4-4172-8f5a-ec3c4272ab96
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  touchAction:
+    m_Name: Touch
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: b5c2e0c8-12ae-421b-8e14-7800fa924cbb
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  jumpAction:
+    m_Name: Jump
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: de72de80-1d4e-4f86-8066-563a95ff1976
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  tilemap: {fileID: 0}
+  placementSystem: {fileID: 0}
+  inventory: {fileID: 0}
 --- !u!114 &-7969824636291291610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,4 +300,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2152286ce3bc3f74399fcce19047eaf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  resources: []
+  resources:
+  - {fileID: 11400000, guid: 0125e6712f99ed14db834eaba7078c01, type: 2}

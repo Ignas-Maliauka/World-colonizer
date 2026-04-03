@@ -17,6 +17,7 @@ public class GridPlacement : MonoBehaviour
         {
             return false;
         }
+
         List<Resource> resourceReduction = new List<Resource>();
         foreach (KeyValuePair<Resource, int> resourceBuildCost in gameManager.focusBuild.cost)
         {
@@ -37,7 +38,7 @@ public class GridPlacement : MonoBehaviour
             resourceReduction.Add(resourceBuildCost.Key);
             resourceReduction.Last().amount = resourceBuildCost.Value;
         }
-        playerInventory.removeResource(resourceReduction);
+        //playerInventory.removeResource(resourceReduction);
         placeObject(worldPos);
         return true;
     }

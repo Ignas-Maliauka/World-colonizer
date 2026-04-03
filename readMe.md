@@ -13,3 +13,4 @@ lobby system - not using lobby but direct connection
 
 # Known Bugs
 * Client movement seems to be interpolated for itself?
+* Network relay doesnt seem to catch incorrect player amount error
