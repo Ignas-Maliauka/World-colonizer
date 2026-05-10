@@ -179,9 +179,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b725eebbed45f7e4ba16bc10fbfc15f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputController
-  inputActionMap: {fileID: -944628639613478452, guid: 9555be759aa084f47b5709c912508355, type: 3}
   playerController: {fileID: 0}
   gameManager: {fileID: 0}
+  tilemap: {fileID: 0}
+  placementSystem: {fileID: 0}
+  inventory: {fileID: 0}
+  playerInput: {fileID: 0}
   moveAction:
     m_Name: Move
     m_Type: 0
@@ -200,18 +203,15 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
-  jumpAction:
-    m_Name: Jump
+  doubleTapAction:
+    m_Name: Double Tap
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: de72de80-1d4e-4f86-8066-563a95ff1976
+    m_Id: ce60ea6a-a6ab-4530-9997-bf51e35bb810
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
-  tilemap: {fileID: 0}
-  placementSystem: {fileID: 0}
-  inventory: {fileID: 0}
 --- !u!114 &-7969824636291291610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -302,3 +302,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
   resources:
   - {fileID: 11400000, guid: 0125e6712f99ed14db834eaba7078c01, type: 2}
+  resourceTab: {fileID: 0}

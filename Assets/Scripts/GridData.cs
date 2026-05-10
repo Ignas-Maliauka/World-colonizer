@@ -5,20 +5,27 @@ using UnityEngine.Tilemaps;
 
 public class GridData : MonoBehaviour
 {
-    [SerializeField] private Tilemap tilemap;
+    [SerializeField] private Tilemap groundTilemap;
+    [SerializeField] private Tilemap objectTilemap;
 
-    public Dictionary<Vector3Int, ResourceTileData> dataMap = new Dictionary<Vector3Int, ResourceTileData>();
+
+    public Dictionary<Vector3Int, ResourceTileData> groundDataMap = new Dictionary<Vector3Int, ResourceTileData>();
+    public Dictionary<Vector3Int, ResourceTileData> objectDataMap = new Dictionary<Vector3Int, ResourceTileData>();
+
 
     private void Start()
     {
-        InitializeFromTilemap();
-        recalculateAllTileEfficiency();
+        groundDataMap = InitializeFromTilemap(groundTilemap);
+        objectDataMap = InitializeFromTilemap(objectTilemap);
+        groundDataMap = recalculateAllTileEfficiency(groundDataMap);
+        objectDataMap = recalculateAllTileEfficiency(objectDataMap);
+
 
     }
 
-    private void InitializeFromTilemap()
+    private Dictionary<Vector3Int, ResourceTileData> InitializeFromTilemap(Tilemap tilemap)
     {
-        dataMap.Clear();
+        Dictionary<Vector3Int, ResourceTileData> dataMap = new Dictionary<Vector3Int, ResourceTileData>(); ;
 
         BoundsInt bounds = tilemap.cellBounds;
 
@@ -41,9 +48,9 @@ public class GridData : MonoBehaviour
 
             dataMap[pos] = data;
         }
-
+        return dataMap;
     }
-    private void recalculateAllTileEfficiency()
+    private Dictionary<Vector3Int, ResourceTileData> recalculateAllTileEfficiency(Dictionary<Vector3Int, ResourceTileData> dataMap)
     {
 
         Vector3Int[] directions = new Vector3Int[]
@@ -77,7 +84,7 @@ public class GridData : MonoBehaviour
             data.efficiency = calculateTileEfficiency(data.efficiency, neighborCount, pos);
             tempData[pos] = data;
         }
-        dataMap = tempData;
+        return(tempData);
     }
     private float calculateTileEfficiency(float baseEfficiency, int neighbours, Vector3 pos)
     {

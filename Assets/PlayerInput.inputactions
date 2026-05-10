@@ -17,18 +17,27 @@
                 },
                 {
                     "name": "Touch",
-                    "type": "Value",
+                    "type": "Button",
                     "id": "ae91b78d-968a-4ee4-a956-230c114dcdb5",
-                    "expectedControlType": "Touch",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
                 },
                 {
-                    "name": "jump",
+                    "name": "Double Tap",
                     "type": "Button",
-                    "id": "89438529-b61d-4d99-a4cf-ef32d75dbe66",
+                    "id": "f58836b6-5581-49e5-be36-034f02c1d891",
                     "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "MultiTap",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Touch Position",
+                    "type": "PassThrough",
+                    "id": "c9045986-654e-42dc-b78f-f5a902d2a670",
+                    "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -49,7 +58,7 @@
                 {
                     "name": "",
                     "id": "c255d349-62e9-4777-a586-3757081944d2",
-                    "path": "<Touchscreen>/primaryTouch",
+                    "path": "<Touchscreen>/Press",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -59,12 +68,23 @@
                 },
                 {
                     "name": "",
-                    "id": "14d39316-17ec-4b4a-a157-9999995e8032",
-                    "path": "<Keyboard>/space",
+                    "id": "db38054a-ffa7-45ef-88fe-e349b85d1320",
+                    "path": "<Touchscreen>/Press",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "jump",
+                    "action": "Double Tap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b12f2c9a-c7a2-4c38-a1d0-c3ce50f94de7",
+                    "path": "<Touchscreen>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Touch Position",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

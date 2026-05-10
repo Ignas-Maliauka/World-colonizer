@@ -25704,7 +25704,7 @@ GameObject:
   - component: {fileID: 1251410818}
   - component: {fileID: 1251410817}
   m_Layer: 0
-  m_Name: Grid
+  m_Name: Ground Grid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27334,7 +27334,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c8e1947a3ba4474ba21e0c11497ca4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridData
-  tilemap: {fileID: 503639501}
+  groundTilemap: {fileID: 503639501}
+  objectTilemap: {fileID: 1166752049}
 --- !u!114 &1865196535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27869,7 +27870,7 @@ GameObject:
   - component: {fileID: 1999801545}
   - component: {fileID: 1999801544}
   m_Layer: 0
-  m_Name: Grid
+  m_Name: Object Grid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

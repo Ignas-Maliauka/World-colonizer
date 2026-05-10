@@ -10,9 +10,11 @@ public class ResourceTile : Tile
 
 public enum ResourceType
 {
+    Other,
     Sand,
+    wood,
+    fiber,
     Metal,
     Stone,
     Coal,
-    Other
 }
