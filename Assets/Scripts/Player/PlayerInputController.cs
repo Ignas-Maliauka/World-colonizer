@@ -1,11 +1,6 @@
-using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.EnhancedTouch;
-using UnityEngine.InputSystem.LowLevel;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
@@ -19,6 +14,8 @@ public class PlayerInputController : MonoBehaviour
 
     public PlayerInput playerInput;
 
+    public Vector2 moveInput;
+
     private InputAction moveAction;
     private InputAction touchAction;
     private InputAction doubleTapAction;
@@ -26,32 +23,27 @@ public class PlayerInputController : MonoBehaviour
 
     private bool initialized = false;
 
-    private void OnEnable()
-    {
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
     private void OnDisable()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-        touchAction.performed -= touchPressed;
-        doubleTapAction.performed -= doubleTapPressed;
+        if (touchAction != null)
+            touchAction.performed -= touchPressed;
+
+        if (doubleTapAction != null)
+            doubleTapAction.performed -= doubleTapPressed;
     }
     private void touchPressed(InputAction.CallbackContext context)
     {
         resolveTouch();
-        Debug.Log("Touch Pressed");
     }
     private void doubleTapPressed(InputAction.CallbackContext context)
     {
-        Debug.Log("Double Tapped");
+        resolveDoubleTap();
     }
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+
+    IEnumerator initialisation()
     {
-        initialisation();
-    }
-    private void initialisation()
-    {
+        yield return new WaitUntil(() => FindFirstObjectByType<GameManager>() != null);
+
         gameManager = GameObject.Find("Game Manager");
         placementSystem = gameManager.GetComponent<GridPlacement>();
 
@@ -70,10 +62,13 @@ public class PlayerInputController : MonoBehaviour
         tilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
         initialized = true;
     }
-
+    private void Start()
+    {
+        StartCoroutine(initialisation());
+    }
     private void resolveTouch()
     {
-        
+
         Vector2 touchPos = touchPositionAction.ReadValue<Vector2>();
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(
                 new Vector3(touchPos.x, touchPos.y, -1)
@@ -88,14 +83,28 @@ public class PlayerInputController : MonoBehaviour
         }
         bool result = placementSystem.tryBuild(worldPos, inventory);
     }
-
+    private void resolveDoubleTap()
+    {
+        Vector2 touchPos = touchPositionAction.ReadValue<Vector2>();
+        Vector3 worldPos = Camera.main.ScreenToWorldPoint(
+                new Vector3(touchPos.x, touchPos.y, -1)
+        );
+        Vector3Int cell = tilemap.WorldToCell(worldPos);
+        ResourceTileData tileData;
+        bool found = findClickedObject(cell, out tileData);
+        if (found)
+        {
+            InformationPanel.instance.updateInformation($"Resource type: {tileData.type}\nEfficiency: {tileData.efficiency} units");
+            playerController.beginMining(tileData);
+        }
+    }
     void Update()
     {
         if (initialized == false)
         {
             return;
         }
-        playerController.moveInput = moveAction.ReadValue<Vector2>();
+        moveInput = moveAction.ReadValue<Vector2>();
 
     }
     private bool findClickedObject(Vector3Int cell, out ResourceTileData tileData)
