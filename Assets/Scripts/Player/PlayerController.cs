@@ -1,7 +1,5 @@
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using static UnityEngine.CullingGroup;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -22,23 +20,27 @@ public class PlayerController : NetworkBehaviour
         Debug.Log($"Player state changed from {previous} to {current}");
     }
 
-    void Update()
-    {
-        movePlayer(moveInput);
-    }
-    public void movePlayer(Vector2 moveInput)
+
+    private void movePlayer(Vector2 moveInput)
     {
         transform.Translate(moveInput * Time.deltaTime * 5f);
     }
     public void moveInputSet(Vector2 input)
     {
-        moveInput = input;
+        if (input != Vector2.zero)
+        {
+            currentState.Value = PlayerState.Moving;
+        }else if(currentState.Value == PlayerState.Moving)
+        {
+            currentState.Value = PlayerState.Idle;
+        }
+        movePlayer(input);
     }
 
     public void beginMining(ResourceTileData tileData)
     {
         currentState.Value = PlayerState.Interacting;
-        // Implement mining logic here
+
     }
 
 

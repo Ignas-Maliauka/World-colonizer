@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8077852969353749659}
   - component: {fileID: 4032108459641504553}
+  - component: {fileID: 3771583158559064405}
   - component: {fileID: 6805641764373594084}
   - component: {fileID: -8823606911540295556}
-  - component: {fileID: 3771583158559064405}
   - component: {fileID: -6308346688074082651}
   - component: {fileID: -7969824636291291610}
   - component: {fileID: 4063266573332132807}
@@ -99,6 +99,31 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &3771583158559064405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6538096420045515932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 4210195533
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &6805641764373594084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111,6 +136,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7896e326f25c81a46992d23d54095545, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  ShowTopMostFoldoutHeaderGroup: 1
+  currentState:
+    m_InternalValue: 0
   moveInput: {x: 0, y: 0}
 --- !u!114 &-8823606911540295556
 MonoBehaviour:
@@ -142,31 +170,6 @@ MonoBehaviour:
   m_DefaultActionMap: Gameplay
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &3771583158559064405
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6538096420045515932}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4210195533
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
 --- !u!114 &-6308346688074082651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,38 +183,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputController
   playerController: {fileID: 0}
+  playerNetController: {fileID: 0}
   gameManager: {fileID: 0}
   tilemap: {fileID: 0}
   placementSystem: {fileID: 0}
   inventory: {fileID: 0}
   playerInput: {fileID: 0}
-  moveAction:
-    m_Name: Move
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 3c7e63b4-30d4-4172-8f5a-ec3c4272ab96
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  touchAction:
-    m_Name: Touch
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: b5c2e0c8-12ae-421b-8e14-7800fa924cbb
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  doubleTapAction:
-    m_Name: Double Tap
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: ce60ea6a-a6ab-4530-9997-bf51e35bb810
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
 --- !u!114 &-7969824636291291610
 MonoBehaviour:
   m_ObjectHideFlags: 0

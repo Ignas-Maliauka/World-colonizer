@@ -44,4 +44,5 @@ public class PlayerNetController : NetworkBehaviour
         UpdateInputServerRpc(playerInputController.moveInput);
 
     }
+
 }

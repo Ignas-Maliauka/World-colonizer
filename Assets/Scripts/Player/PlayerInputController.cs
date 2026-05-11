@@ -56,7 +56,6 @@ public class PlayerInputController : MonoBehaviour
         touchAction.performed += touchPressed;
         doubleTapAction.performed += doubleTapPressed;
 
-
         playerController = GetComponent<PlayerController>();
         inventory = GetComponent<PlayerInventory>();
         tilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
@@ -105,8 +104,9 @@ public class PlayerInputController : MonoBehaviour
             return;
         }
         moveInput = moveAction.ReadValue<Vector2>();
-
+        
     }
+
     private bool findClickedObject(Vector3Int cell, out ResourceTileData tileData)
     {
         bool found = false;
