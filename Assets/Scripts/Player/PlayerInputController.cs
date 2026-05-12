@@ -78,7 +78,7 @@ public class PlayerInputController : MonoBehaviour
 
         if (found)
         {
-            InformationPanel.instance.updateInformation($"Resource type: {tileData.type}\nEfficiency: {tileData.efficiency} units");
+            InformationPanel.instance.updateInformation($"Resource type: {tileData.resource.name}\nEfficiency: {tileData.efficiency} units");
         }
         bool result = placementSystem.tryBuild(worldPos, inventory);
     }
@@ -93,7 +93,7 @@ public class PlayerInputController : MonoBehaviour
         bool found = findClickedObject(cell, out tileData);
         if (found)
         {
-            InformationPanel.instance.updateInformation($"Resource type: {tileData.type}\nEfficiency: {tileData.efficiency} units");
+            InformationPanel.instance.updateInformation($"Resource type: {tileData.resource.name}\nEfficiency: {tileData.efficiency} units");
             playerController.beginMining(tileData);
         }
     }

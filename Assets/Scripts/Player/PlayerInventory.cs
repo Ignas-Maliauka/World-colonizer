@@ -6,23 +6,24 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
 {
+    [System.NonSerialized]
     public List<Resource> resources = new List<Resource>();
 
     public ResourceTab resourceTab;
     void Start()
     {
         StartCoroutine(initialisation());
-        
     }
 
     IEnumerator initialisation()
     {
-        yield return null; yield return null; yield return null;
+        yield return new WaitUntil(() => ResourceTab.instance != null);
         resourceTab = ResourceTab.instance;
     }
     public bool addResource(Resource resource, int amount)
     {
         int index = resources.FindIndex(x => x == resource);
+        Debug.Log(resourceTab);
         if (index != -1)
         {
             resources[index].amount += amount;

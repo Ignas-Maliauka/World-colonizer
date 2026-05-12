@@ -6,6 +6,8 @@ using UnityEngine.UI;
 public class ResourceTab : MonoBehaviour
 {
     public static ResourceTab instance;
+    public TextMeshProUGUI[] resourceNameText;
+    public Image[] resourceImage;
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -21,14 +23,12 @@ public class ResourceTab : MonoBehaviour
     {
         for (int i = 0; i < resources.Count; i++)
         {
-            transform.GetChild(i).gameObject.SetActive(true);
-            transform.GetChild(i).transform.GetChild(1).GetComponent<Image>().sprite = resources[i].sprite;
-            transform.GetChild(i).transform.GetChild(0).GetComponent<TextMeshPro>().text = resources[i].amount.ToString();
+            resourceImage[i].enabled = true;
+            resourceImage[i].sprite = resources[i].sprite;
+            resourceNameText[i].enabled = true;
+            resourceNameText[i].text = resources[i].amount.ToString();
         }
-        for (int i = 7; i >= resources.Count; i--)
-        {
-            transform.GetChild(i).gameObject.SetActive(false);
-        }
+
     }
 
 }

@@ -1,13 +1,33 @@
+using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 public class PlayerController : NetworkBehaviour
 {
     public NetworkVariable<PlayerState> currentState = new NetworkVariable<PlayerState>(PlayerState.Idle);
-    public Vector2 moveInput;
+
+    private UiManager uiManager;
+    private PlayerInventory playerInventory;
+
+    private IEnumerator initialisation()
+    {
+        yield return new WaitUntil(() => FindFirstObjectByType<UiManager>() != null);
+
+        uiManager = FindFirstObjectByType<UiManager>();
+        playerInventory = GetComponent<PlayerInventory>();
+    }
+
+
+
+
+
     public override void OnNetworkSpawn()
     {
         currentState.OnValueChanged += OnStateChanged;
+        StartCoroutine(initialisation());
+        
     }
 
     public override void OnNetworkDespawn()
@@ -40,10 +60,15 @@ public class PlayerController : NetworkBehaviour
     public void beginMining(ResourceTileData tileData)
     {
         currentState.Value = PlayerState.Interacting;
-
+        uiManager.startProgressBar(1, () => onMiningDoneCallback(tileData));
     }
 
-
+    private void onMiningDoneCallback(ResourceTileData tileData)
+    {
+        currentState.Value = PlayerState.Idle;
+        playerInventory.addResource(tileData.resource, 1);
+        Debug.Log("Mining done!");
+    }
 
 }
 public enum PlayerState

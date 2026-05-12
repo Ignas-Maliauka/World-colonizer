@@ -1,8 +1,12 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UiManager : MonoBehaviour
 {
+
+
     [Header("Panels")]
     [SerializeField] private GameObject buildPanel;
     [SerializeField] private GameObject buildButtonToOpen;
@@ -15,6 +19,10 @@ public class UiManager : MonoBehaviour
     [Header("Game Code")]
     [SerializeField] private TextMeshProUGUI gameCodeText;
     private GridPlacement gridSystem;
+
+
+    [SerializeField] private Slider progressBar;
+    private Coroutine progressCoroutine;
     private void Start()
     {
         gridSystem = GetComponent<GridPlacement>();
@@ -53,7 +61,33 @@ public class UiManager : MonoBehaviour
 
         extraButtonsPanel.SetActive(true);
     }
+    public void startProgressBar(float time, System.Action onDone)
+    {
+        progressBar.gameObject.SetActive(true);
+        progressBar.value = 0;
 
+        if (progressCoroutine != null)
+        {
+            StopCoroutine(progressCoroutine);
+        }
+        progressCoroutine = StartCoroutine(startProgress(time, onDone));
+    }
+    private IEnumerator startProgress(float time, System.Action onDone)
+    {
+        float elapsed = 0f;
+        while (elapsed < time)
+        {
+            elapsed += Time.deltaTime;
+            float progress = elapsed / time;
+
+            progressBar.value = progress;
+
+            yield return null;
+        }
+
+        progressBar.gameObject.SetActive(false);
+        onDone.Invoke();
+    }
     public static void quitGame()
     {
         Debug.Log("Quitting game...");

@@ -36,12 +36,12 @@ public class GridData : MonoBehaviour
 
             ResourceTile tile = tilemap.GetTile<ResourceTile>(pos);
 
-            if (tile == null || tile.resourceType == ResourceType.Other)
+            if (tile == null || tile.resource == null)
                 continue;
 
             ResourceTileData data = new ResourceTileData
             {
-                type = tile.resourceType,
+                resource = tile.resource,
                 efficiency = tile.resourceEfficiency,
                 isOccupied = false
             };
@@ -94,7 +94,7 @@ public class GridData : MonoBehaviour
 }
 public struct ResourceTileData
 {
-    public ResourceType type;
+    public Resource resource;
     public float efficiency;
     public bool isOccupied;
 }
