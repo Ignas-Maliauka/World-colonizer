@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f6e32404a7b45941b9d731c57f597b5, type: 3}
   m_Name: NewResearch
   m_EditorClassIdentifier: Assembly-CSharp::ResearchType
+  guid:
+    serializedVersion: 2
+    Hash: acebbe4bdd95b9240a9195fe2cf8303e
   researchCategry: 0
   researchName: 
   researchDescription: 

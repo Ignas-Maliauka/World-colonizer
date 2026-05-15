@@ -34,5 +34,5 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
-  resourceType: 2
+  resource: {fileID: 11400000, guid: dd9b3e6a6377464488209a0a31edfd1f, type: 2}
   resourceEfficiency: 1

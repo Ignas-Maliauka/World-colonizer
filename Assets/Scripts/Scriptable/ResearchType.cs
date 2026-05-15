@@ -1,11 +1,16 @@
-using NUnit.Framework;
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewResearch", menuName = "Research")]
 public class ResearchType : ScriptableObject
 {
+    [SerializeField, HideInInspector] private Hash128 guid;
+    public Hash128 Guid
+    {
+        get { return guid; }
+    }
+
     public Categories researchCategry;
     public string researchName;
     public string researchDescription;
@@ -29,5 +34,25 @@ public class ResearchType : ScriptableObject
         }
     }
     public int researchTime;
+
+
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+
+        if (guid.isValid)
+        {
+            return;
+        }
+
+        string path = AssetDatabase.GetAssetPath(this);
+        string stringGuid = AssetDatabase.AssetPathToGUID(path);
+
+        guid = Hash128.Parse(stringGuid);
+
+        EditorUtility.SetDirty(this);
+    }
+#endif
 
 }

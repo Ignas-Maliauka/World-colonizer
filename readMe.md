@@ -15,3 +15,6 @@ lobby system - not using lobby but direct connection
 # Known Bugs
 * Client movement seems to be interpolated for itself?
 * Network relay doesnt seem to catch incorrect player amount error
+
+# Notes
+* Use Hash128 to uniquely identify a piece of data. A 128-bit hash value has an extremely low probability of hash collisions

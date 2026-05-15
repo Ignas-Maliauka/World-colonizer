@@ -67,7 +67,6 @@ public class PlayerController : NetworkBehaviour
     {
         currentState.Value = PlayerState.Idle;
         playerInventory.addResource(tileData.resource, 1);
-        Debug.Log("Mining done!");
     }
 
 }
