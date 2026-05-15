@@ -16,10 +16,11 @@ MonoBehaviour:
     serializedVersion: 2
     Hash: acebbe4bdd95b9240a9195fe2cf8303e
   researchCategry: 0
-  researchName: 
-  researchDescription: 
-  researchPrerequisites: []
+  researchName: Cool research
+  researchDescription: awdd
+  researchPrerequisites:
+  - {fileID: 0}
   costList:
-  - resource: {fileID: 0}
-    amount: 0
+  - resource: {fileID: 11400000, guid: dd9b3e6a6377464488209a0a31edfd1f, type: 2}
+    amount: 13
   researchTime: 0

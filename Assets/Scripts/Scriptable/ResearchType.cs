@@ -25,9 +25,19 @@ public class ResearchType : ScriptableObject
             if (Cost == null)
             {
                 Cost = new Dictionary<Resource, int>();
-                foreach (var entry in costList)
+                if(costList != null)
                 {
-                    Cost[entry.resource] = entry.amount;
+                    foreach (CostEntry entry in costList)
+                    {
+                        if(entry.resource != null)
+                        {
+                            Cost[entry.resource] = entry.amount;
+                        }
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning($"Cost list for research {researchName} is null.");
                 }
             }
             return Cost;

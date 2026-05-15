@@ -20,8 +20,10 @@ public class UiManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI gameCodeText;
     private GridPlacement gridSystem;
 
-
+    [Header("Gameobjects")]
     [SerializeField] private Slider progressBar;
+    [SerializeField] private GameObject joystick;
+
     private Coroutine progressCoroutine;
     private void Start()
     {
@@ -41,11 +43,17 @@ public class UiManager : MonoBehaviour
     public void openOptions()
     {
         closeAll();
+        extraButtonsPanel.SetActive(false);
+        joystick.SetActive(false);
+
         optionsPanel.SetActive(true);
     }
     public void openResearch()
     {
         closeAll();
+        extraButtonsPanel.SetActive(false);
+        joystick.SetActive(false);
+
         technologyPanel.SetActive(true);
     }
     public void closeAll()
@@ -60,7 +68,9 @@ public class UiManager : MonoBehaviour
         buildPanel.SetActive(false);
 
         extraButtonsPanel.SetActive(true);
+        joystick.SetActive(true);
     }
+
     public void startProgressBar(float time, System.Action onDone)
     {
         progressBar.gameObject.SetActive(true);

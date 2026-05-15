@@ -16,8 +16,11 @@ MonoBehaviour:
     serializedVersion: 2
     Hash: e17d5cd8bd462a74dba866f0a11c792a
   researchCategry: 0
-  researchName: 
+  researchName: Third research
   researchDescription: 
-  researchPrerequisites: []
-  costList: []
+  researchPrerequisites:
+  - {fileID: 0}
+  costList:
+  - resource: {fileID: 11400000, guid: 0125e6712f99ed14db834eaba7078c01, type: 2}
+    amount: 0
   researchTime: 0
