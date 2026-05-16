@@ -6,8 +6,12 @@ public class TechnologyManager : NetworkBehaviour
 {
     public NetworkList<Hash128> unlockedResearchId = new NetworkList<Hash128>();
     private List<ResearchType> availableResearch = new List<ResearchType>();
-    public GameObject technologyUiParent;
     private List<ResearchType> allResearch = new List<ResearchType>();
+
+    public GameObject technologyUiParent;
+    public GameObject technologyCategoryParent;
+
+    private Categories currentCategory = Categories.None;
     public override void OnNetworkSpawn()
     {
         unlockedResearchId.OnListChanged += onResearchChanged;
@@ -17,7 +21,6 @@ public class TechnologyManager : NetworkBehaviour
     {
         allResearch = new List<ResearchType>(Resources.LoadAll<ResearchType>("Research"));
         recalculateAvailableResearch();
-        updateTechnologiesUI();
     }
     public override void OnNetworkDespawn()
     {
@@ -77,7 +80,10 @@ public class TechnologyManager : NetworkBehaviour
             {
                 continue;
             }
-
+            if(research.researchCategory != currentCategory)
+            {
+                continue;
+            }
             bool requirementsMet = true;
 
             foreach (ResearchType requirement in research.researchPrerequisites)
@@ -98,6 +104,7 @@ public class TechnologyManager : NetworkBehaviour
                 availableResearch.Add(research);
             }
         }
+        updateTechnologiesUI();
     }
     public void updateTechnologiesUI()
     {
@@ -117,9 +124,19 @@ public class TechnologyManager : NetworkBehaviour
             technologyUiParent.transform.GetChild(j).gameObject.SetActive(false);
         }
     }
+    public void controlTechnologyCategoryPanels(string category)
+    {
+        try
+        {
+            Categories cat = (Categories)System.Enum.Parse(typeof(Categories), category);
+            currentCategory = cat;
+            recalculateAvailableResearch();
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Error parsing category: {category}. Exception: {e}");
+        }
 
-
-
-
+    }
 
 }

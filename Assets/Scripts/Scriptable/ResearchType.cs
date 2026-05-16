@@ -11,7 +11,7 @@ public class ResearchType : ScriptableObject
         get { return guid; }
     }
 
-    public Categories researchCategry;
+    public Categories researchCategory;
     public string researchName;
     public string researchDescription;
     public List<ResearchType> researchPrerequisites;
