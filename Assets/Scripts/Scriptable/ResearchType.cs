@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "NewResearch", menuName = "Research")]
 public class ResearchType : ScriptableObject
@@ -16,6 +17,7 @@ public class ResearchType : ScriptableObject
     public string researchDescription;
     public List<ResearchType> researchPrerequisites;
     public List<CostEntry> costList;
+    public Image image;
 
     private Dictionary<Resource, int> Cost;
     public Dictionary<Resource, int> cost
@@ -45,6 +47,9 @@ public class ResearchType : ScriptableObject
     }
     public int researchTime;
 
+    [Header("Research effects")]
+    public PlayerModifier modifier = null;
+    public BuildItem buildItem = null;
 
 
 #if UNITY_EDITOR

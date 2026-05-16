@@ -19,6 +19,7 @@ public class UiManager : MonoBehaviour
     [Header("Game Code")]
     [SerializeField] private TextMeshProUGUI gameCodeText;
     private GridPlacement gridSystem;
+    public TechnologyManager technologyManager;
 
     [Header("Gameobjects")]
     [SerializeField] private Slider progressBar;
@@ -59,6 +60,8 @@ public class UiManager : MonoBehaviour
     public void closeAll()
     {
         gridSystem.changedBuildFocus();
+        //not the best implementation
+        technologyManager.deselectedTechnology();
 
         buildButtonToOpen.SetActive(true);
         buildButtonToClose.SetActive(false);

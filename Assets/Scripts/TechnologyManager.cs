@@ -1,21 +1,26 @@
 using System.Collections.Generic;
+using TMPro;
+using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class TechnologyManager : NetworkBehaviour
 {
-    public NetworkList<Hash128> unlockedResearchId = new NetworkList<Hash128>();
+
+    public NetworkList<FixedString64Bytes> unlockedResearchId = new NetworkList<FixedString64Bytes>();
+
     private List<ResearchType> availableResearch = new List<ResearchType>();
     private List<ResearchType> allResearch = new List<ResearchType>();
 
     public GameObject technologyUiParent;
-    public GameObject technologyCategoryParent;
+    public GameObject researchButton;
 
     private Categories currentCategory = Categories.None;
+    private ResearchType currentResearch = null;
     public override void OnNetworkSpawn()
     {
         unlockedResearchId.OnListChanged += onResearchChanged;
-
     }
     private void Start()
     {
@@ -26,26 +31,35 @@ public class TechnologyManager : NetworkBehaviour
     {
         unlockedResearchId.OnListChanged -= onResearchChanged;
     }
-    private void onResearchChanged(NetworkListEvent<Hash128> evt)
+    private void onResearchChanged(NetworkListEvent<FixedString64Bytes> evt)
     {
         Debug.Log($"Research changed from {evt.PreviousValue} to {evt.Value}");
+        Debug.Log($"Current unlocked research: {unlockedResearchId.Count}");
     }
 
 
-    public bool unlockResearch(ResearchType researchType)
+    public void unlockResearch()
     {
-        if (unlockedResearchId.Contains(researchType.Guid))
+        if(currentResearch == null)
         {
-            return false;
+            return;
+        }
+        else if (unlockedResearchId.Contains(currentResearch.Guid.ToString()))
+        {
+            return;
         }
         else
         {
             //check if prerequisites are met
-            foreach (ResearchType prerequisite in researchType.researchPrerequisites)
+            foreach (ResearchType prerequisite in currentResearch.researchPrerequisites)
             {
-                if (!unlockedResearchId.Contains(prerequisite.Guid))
+                if(prerequisite == null)
                 {
-                    return false;
+                    continue;
+                }
+                if (!unlockedResearchId.Contains(prerequisite.Guid.ToString()))
+                {
+                    return;
                 }
             }
             //check if player has enough resources
@@ -62,13 +76,13 @@ public class TechnologyManager : NetworkBehaviour
             //    PlayerResourceManager.Instance.DeductResource(costEntry.resource, costEntry.amount);
             //}
             //unlock research
-            unlockedResearchId.Add(researchType.Guid);
+            unlockedResearchId.Add(currentResearch.Guid.ToString());
             recalculateAvailableResearch();
             updateTechnologiesUI();
-            return true;
+            researchButton.GetComponentInChildren<TextMeshProUGUI>().text = "Research";
+            return;
         }
 
-        //update resarch ui
     }
     //check if research is unlocked or is unlocked soon
     private void recalculateAvailableResearch()
@@ -76,7 +90,7 @@ public class TechnologyManager : NetworkBehaviour
         availableResearch.Clear();
         foreach (ResearchType research in allResearch)
         {
-            if (unlockedResearchId.Contains(research.Guid))
+            if (unlockedResearchId.Contains(research.Guid.ToString()))
             {
                 continue;
             }
@@ -92,7 +106,7 @@ public class TechnologyManager : NetworkBehaviour
                 {
                     break;
                 }
-                if (!unlockedResearchId.Contains(requirement.Guid))
+                if (!unlockedResearchId.Contains(requirement.Guid.ToString()))
                 {
                     requirementsMet = false;
                     break;
@@ -138,5 +152,15 @@ public class TechnologyManager : NetworkBehaviour
         }
 
     }
-
+    public void selectTechnologyControl(ResearchType researchType)
+    {
+        currentResearch = researchType;
+        researchButton.SetActive(true);
+        researchButton.GetComponentInChildren<TextMeshProUGUI>().text = researchType.researchName;
+    }
+    public void deselectedTechnology()
+    {
+        researchButton.GetComponentInChildren<TextMeshProUGUI>().text = "Research";
+        currentResearch = null;
+    }
 }
