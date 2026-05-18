@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.Collections;
 using Unity.Netcode;
+using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -12,7 +13,12 @@ public class TechnologyManager : NetworkBehaviour
 
     private List<ResearchType> availableResearch = new List<ResearchType>();
     private List<ResearchType> allResearch = new List<ResearchType>();
+    private NetworkObject localPlayerObject = null;
+    [Header("Related technology scripts")]
+    public BuildingUnlockManager buildingUnlockManager;
+    public PlayerModifierManager playerModifierManager;
 
+    [Header("UI References")]
     public GameObject technologyUiParent;
     public GameObject researchButton;
 
@@ -33,14 +39,15 @@ public class TechnologyManager : NetworkBehaviour
     }
     private void onResearchChanged(NetworkListEvent<FixedString64Bytes> evt)
     {
+        unlockingResearch(evt.Value);
+
         Debug.Log($"Research changed from {evt.PreviousValue} to {evt.Value}");
         Debug.Log($"Current unlocked research: {unlockedResearchId.Count}");
     }
 
-
     public void unlockResearch()
     {
-        if(currentResearch == null)
+        if (currentResearch == null)
         {
             return;
         }
@@ -48,41 +55,67 @@ public class TechnologyManager : NetworkBehaviour
         {
             return;
         }
-        else
+
+        //check if prerequisites are met
+        foreach (ResearchType prerequisite in currentResearch.researchPrerequisites)
         {
-            //check if prerequisites are met
-            foreach (ResearchType prerequisite in currentResearch.researchPrerequisites)
+            if (prerequisite == null)
             {
-                if(prerequisite == null)
-                {
-                    continue;
-                }
-                if (!unlockedResearchId.Contains(prerequisite.Guid.ToString()))
-                {
-                    return;
-                }
+                continue;
             }
-            //check if player has enough resources
-            //foreach ( KeyValuePair<Resource, int> cost in researchType.cost)
-            //{
-            //    if (!PlayerResourceManager.Instance.HasResource(costEntry.resource, costEntry.amount))
-            //    {
-            //        return false;
-            //    }
-            //}
-            //deduct resources
-            //foreach (var costEntry in researchType.costList)
-            //{
-            //    PlayerResourceManager.Instance.DeductResource(costEntry.resource, costEntry.amount);
-            //}
-            //unlock research
-            unlockedResearchId.Add(currentResearch.Guid.ToString());
-            recalculateAvailableResearch();
-            updateTechnologiesUI();
-            researchButton.GetComponentInChildren<TextMeshProUGUI>().text = "Research";
+            if (!unlockedResearchId.Contains(prerequisite.Guid.ToString()))
+            {
+                return;
+            }
+        }
+        //check if player has enough resources
+        if (localPlayerObject == null)
+        {
+            try
+            {
+                localPlayerObject = NetworkManager.Singleton.SpawnManager.GetLocalPlayerObject();
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"Error getting local player object: {e}");
+                return;
+            }
+        }
+        if (!localPlayerObject.GetComponent<PlayerInventory>().hasResources(currentResearch.cost))
+        {
+            Debug.Log("Not enough resources to unlock research.");
+            return;
+        }
+        //deduct resources
+        if (!localPlayerObject.GetComponent<PlayerInventory>().removeResource(currentResearch.cost))
+        {
+            Debug.Log("Failed to deduct resources.");
             return;
         }
 
+        //unlock research
+        unlockedResearchId.Add(currentResearch.Guid.ToString());
+
+
+
+        currentResearch = null;
+        researchButton.GetComponentInChildren<TextMeshProUGUI>().text = "Research";
+
+
+    }
+    private void unlockingResearch(FixedString64Bytes researchId)
+    {
+        ResearchType newResearch = allResearch.Find(r => r.Guid.ToString() == researchId);
+        if (newResearch.buildItem != null)
+        {
+            buildingUnlockManager.unlockBuildItem(newResearch.buildItem);
+        }
+        if (newResearch.modifierType != ModifierType.None)
+        {
+            playerModifierManager.addModifier(newResearch.modifierType, newResearch.modifierValue);
+        }
+        recalculateAvailableResearch();
+        updateTechnologiesUI();
     }
     //check if research is unlocked or is unlocked soon
     private void recalculateAvailableResearch()
@@ -94,7 +127,7 @@ public class TechnologyManager : NetworkBehaviour
             {
                 continue;
             }
-            if(research.researchCategory != currentCategory)
+            if (research.researchCategory != currentCategory)
             {
                 continue;
             }
@@ -102,7 +135,7 @@ public class TechnologyManager : NetworkBehaviour
 
             foreach (ResearchType requirement in research.researchPrerequisites)
             {
-                if(requirement == null)
+                if (requirement == null)
                 {
                     break;
                 }

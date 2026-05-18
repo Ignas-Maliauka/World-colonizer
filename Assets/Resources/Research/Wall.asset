@@ -10,17 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3f6e32404a7b45941b9d731c57f597b5, type: 3}
-  m_Name: NewResearch 1
+  m_Name: Wall
   m_EditorClassIdentifier: Assembly-CSharp::ResearchType
   guid:
     serializedVersion: 2
     Hash: b257cfb7ed25ef241af33b94879d57c6
-  researchCategry: 0
-  researchName: Second research
-  researchDescription: 
+  researchCategory: 3
+  researchName: Wall
+  researchDescription: Helps keep out bad things outside
   researchPrerequisites:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: acebbe4bdd95b9240a9195fe2cf8303e, type: 2}
   costList:
   - resource: {fileID: 11400000, guid: 0125e6712f99ed14db834eaba7078c01, type: 2}
     amount: 0
+  image: {fileID: 0}
   researchTime: 0
+  modifier: {fileID: 0}
+  buildItem: {fileID: 11400000, guid: 84a39afebbabb6f459e05374e0ebc583, type: 2}

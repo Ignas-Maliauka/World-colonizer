@@ -1,9 +1,22 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 [CreateAssetMenu(fileName = "NewBuild", menuName = "New Build")]
 public class BuildItem : ScriptableObject
 {
+    [SerializeField] private Hash128 guid;
+    public Hash128 Guid
+    {
+       
+        get {
+            if (!guid.isValid){
+                Debug.LogError($"BuildItem {buildName} has an invalid GUID. Please reimport the asset to generate a new GUID.");
+            }
+            return guid;
+        
+        }
+    }
     public Categories category;
     public string buildName;
     public Sprite sprite;
@@ -28,9 +41,25 @@ public class BuildItem : ScriptableObject
             return Cost;
         }
     }
-    
-   
 
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+
+        if (guid.isValid)
+        {
+            return;
+        }
+
+        string path = AssetDatabase.GetAssetPath(this);
+        string stringGuid = AssetDatabase.AssetPathToGUID(path);
+
+        guid = Hash128.Parse(stringGuid);
+
+        EditorUtility.SetDirty(this);
+    }
+#endif
 
 
 }

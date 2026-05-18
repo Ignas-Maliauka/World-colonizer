@@ -48,7 +48,8 @@ public class ResearchType : ScriptableObject
     public int researchTime;
 
     [Header("Research effects")]
-    public PlayerModifier modifier = null;
+    public ModifierType modifierType = ModifierType.None;
+    public float modifierValue = 0f;
     public BuildItem buildItem = null;
 
 

@@ -43,6 +43,7 @@ public class GridData : MonoBehaviour
             {
                 resource = tile.resource,
                 efficiency = tile.resourceEfficiency,
+                miningLevel = tile.miningLevel,
                 isOccupied = false
             };
 
@@ -97,4 +98,5 @@ public struct ResourceTileData
     public Resource resource;
     public float efficiency;
     public bool isOccupied;
+    public int miningLevel;
 }

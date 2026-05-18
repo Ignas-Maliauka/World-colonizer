@@ -7,8 +7,8 @@ Player state - done
 Touch controls - mostly done, maybe do something about joystick?
 Enemies
 Resource gathering - simple gathering to inventory done, but values like gathering speed are hardcoded
-Technology tree - a lot of progress
-Resource usage
+Technology tree - Mostly works, has tech effects and easy interchangability and creation.
+Resource usage - Resources are used up for tech.
 lobby system - not using lobby but direct connection
 
 

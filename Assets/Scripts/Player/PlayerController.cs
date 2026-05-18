@@ -27,7 +27,7 @@ public class PlayerController : NetworkBehaviour
     {
         currentState.OnValueChanged += OnStateChanged;
         StartCoroutine(initialisation());
-        
+
     }
 
     public override void OnNetworkDespawn()
@@ -50,25 +50,37 @@ public class PlayerController : NetworkBehaviour
         if (input != Vector2.zero)
         {
             currentState.Value = PlayerState.Moving;
-        }else if(currentState.Value == PlayerState.Moving)
+            interactionCancel();
+            movePlayer(input);
+        }
+        else if (currentState.Value == PlayerState.Moving)
         {
             currentState.Value = PlayerState.Idle;
         }
-        movePlayer(input);
+
     }
 
     public void beginMining(ResourceTileData tileData)
     {
+        float miningLevel = PlayerModifierManager.instance.getModifier(ModifierType.MiningLevel);
+        if (miningLevel < tileData.miningLevel)
+        {
+            InformationPanel.instance.updateInformation($"Can't mine this tile. Required mining level: {tileData.miningLevel}");
+            return;
+        }
         currentState.Value = PlayerState.Interacting;
-        uiManager.startProgressBar(1, () => onMiningDoneCallback(tileData));
+        float timeToMine = 1f / (PlayerModifierManager.instance.getModifier(ModifierType.MiningSpeed) * 0.02f * tileData.efficiency);
+        uiManager.startProgressBar(timeToMine, () => onMiningProgressCallback(tileData));
     }
-
-    private void onMiningDoneCallback(ResourceTileData tileData)
+    private void onMiningProgressCallback(ResourceTileData tileData)
     {
-        currentState.Value = PlayerState.Idle;
         playerInventory.addResource(tileData.resource, 1);
     }
 
+    private void interactionCancel()
+    {
+        uiManager.cancelProgressBar();
+    }
 }
 public enum PlayerState
 {
@@ -76,5 +88,5 @@ public enum PlayerState
     Moving,
     Interacting,
     Building,
-    Researching    
+    Researching
 }

@@ -29,5 +29,6 @@ MonoBehaviour:
     amount: 13
   image: {fileID: 0}
   researchTime: 0
-  modifier: {fileID: 11400000, guid: 25c50624f72a5b747b9b9b922a5337dd, type: 2}
+  modifierType: 1
+  modifierValue: 1
   buildItem: {fileID: 0}

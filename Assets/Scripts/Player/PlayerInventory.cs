@@ -39,13 +39,26 @@ public class PlayerInventory : MonoBehaviour
         }
         return false;
     }
-    public bool removeResource(List<Resource> reductionResources)
+    public bool removeResource(Dictionary<Resource, int> reductionResources)
     {
-        foreach (Resource reduction in reductionResources)
+        foreach (KeyValuePair<Resource, int> reduction in reductionResources)
         {
-            resources.Find(x => x == reduction).amount -= reduction.amount;
+            resources.Find(x => x == reduction.Key).amount -= reduction.Value;
         }
         resourceTab.updateResources(resources);
+        return true;
+    }
+
+    public bool hasResources(Dictionary<Resource, int> cost)
+    {
+        foreach (KeyValuePair<Resource, int> costEntry in cost)
+        {
+            Resource resource = resources.Find(x => x == costEntry.Key);
+            if (resource == null || resource.amount < costEntry.Value)
+            {
+                return false;
+            }
+        }
         return true;
     }
 }

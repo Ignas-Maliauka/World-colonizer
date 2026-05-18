@@ -36,3 +36,4 @@ MonoBehaviour:
   m_ColliderType: 1
   resource: {fileID: 11400000, guid: 0125e6712f99ed14db834eaba7078c01, type: 2}
   resourceEfficiency: 1
+  miningLevel: 2

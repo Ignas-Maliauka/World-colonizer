@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c54df8cd0d7c2b9408fa757c17f2be52, type: 3}
+  m_Name: Mining drill
+  m_EditorClassIdentifier: Assembly-CSharp::BuildItem
+  guid:
+    serializedVersion: 2
+    Hash: e5d98e37efc93dc49acd6e33575006bb
+  category: 0
+  buildName: Mining drill
+  sprite: {fileID: -2182124076254010665, guid: c0c76fdd340904440869d74049fcffe5, type: 3}
+  prefab: {fileID: 4469789311268524106, guid: 6d44ccfd0843cd340a4b08b61249380a, type: 3}
+  description: Gathers resources
+  buildTime: 1
+  buildHealth: 100
+  costList:
+  - resource: {fileID: 11400000, guid: 0125e6712f99ed14db834eaba7078c01, type: 2}
+    amount: 0

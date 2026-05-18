@@ -74,7 +74,7 @@ public class UiManager : MonoBehaviour
         joystick.SetActive(true);
     }
 
-    public void startProgressBar(float time, System.Action onDone)
+    public void startProgressBar(float time, System.Action onProgression)
     {
         progressBar.gameObject.SetActive(true);
         progressBar.value = 0;
@@ -83,24 +83,36 @@ public class UiManager : MonoBehaviour
         {
             StopCoroutine(progressCoroutine);
         }
-        progressCoroutine = StartCoroutine(startProgress(time, onDone));
+        progressCoroutine = StartCoroutine(startProgress(time, onProgression));
+
     }
-    private IEnumerator startProgress(float time, System.Action onDone)
+    public void cancelProgressBar()
     {
-        float elapsed = 0f;
-        while (elapsed < time)
-        {
-            elapsed += Time.deltaTime;
-            float progress = elapsed / time;
-
-            progressBar.value = progress;
-
-            yield return null;
-        }
-
         progressBar.gameObject.SetActive(false);
-        onDone.Invoke();
+        if (progressCoroutine != null)
+        {
+            StopCoroutine(progressCoroutine);
+        }
     }
+    private IEnumerator startProgress(float time, System.Action onProgression)
+    {
+        while (true)
+        {
+            float elapsed = 0f;
+            while (elapsed < time)
+            {
+                elapsed += Time.deltaTime;
+                float progress = elapsed / time;
+
+                progressBar.value = progress;
+
+                yield return null;
+            }
+
+            onProgression.Invoke();
+        }
+    }
+
     public static void quitGame()
     {
         Debug.Log("Quitting game...");
