@@ -4,6 +4,9 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public BuildItem focusBuild;
+    public Vector3Int ghostBuildingPosition;
+
+
     private BuildPanel selectedPanel;
     public Categories selectedCategory = Categories.None;
     private BuildCategoryPanel selectedCategoryPanel;

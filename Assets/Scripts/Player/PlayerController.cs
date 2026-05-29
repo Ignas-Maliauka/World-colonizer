@@ -11,6 +11,17 @@ public class PlayerController : NetworkBehaviour
     private UiManager uiManager;
     private PlayerInventory playerInventory;
 
+    public static GameObject LocalPlayer;
+
+
+    public override void OnDestroy()
+    {
+        if (LocalPlayer == gameObject)
+        {
+            LocalPlayer = null;
+        }
+    }
+
     private IEnumerator initialisation()
     {
         yield return new WaitUntil(() => FindFirstObjectByType<UiManager>() != null);
@@ -27,7 +38,10 @@ public class PlayerController : NetworkBehaviour
     {
         currentState.OnValueChanged += OnStateChanged;
         StartCoroutine(initialisation());
-
+        if (IsOwner)
+        {
+            LocalPlayer = this.gameObject;
+        }
     }
 
     public override void OnNetworkDespawn()

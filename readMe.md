@@ -4,9 +4,9 @@
 * Build menu icons - done
 * Build grid snapping - done
 * Player state - done
-* Touch controls - mostly done, maybe do something about joystick?
+* Touch controls - done
 * Enemies
-* Resource gathering - simple gathering to inventory done, but values like gathering speed are hardcoded
+* Resource gathering - done
 * Technology tree - Mostly works, has tech effects and easy interchangability and creation.
 * Resource usage - Resources are used up for tech.
 * lobby system - not using lobby but direct connection

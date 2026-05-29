@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Unity.Android.Gradle.Manifest;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -43,8 +44,7 @@ public class GridData : MonoBehaviour
             {
                 resource = tile.resource,
                 efficiency = tile.resourceEfficiency,
-                miningLevel = tile.miningLevel,
-                isOccupied = false
+                miningLevel = tile.miningLevel
             };
 
             dataMap[pos] = data;
@@ -85,18 +85,46 @@ public class GridData : MonoBehaviour
             data.efficiency = calculateTileEfficiency(data.efficiency, neighborCount, pos);
             tempData[pos] = data;
         }
-        return(tempData);
+        return tempData;
     }
     private float calculateTileEfficiency(float baseEfficiency, int neighbours, Vector3 pos)
     {
         float eff = baseEfficiency * (Vector3.Distance(pos, Vector3.zero) * 0.3f + 10) * Mathf.Pow(1.2f, neighbours);
         return Mathf.Round(eff);
     }
+
+
+    public void addBuilding(Vector3Int position, GameObject building)
+    {
+        if (objectDataMap.ContainsKey(position))
+        {
+            return;
+        }
+        Vector3 worldPos = objectTilemap.GetCellCenterLocal(position);
+
+
+
+        // Spawn building
+        ResourceTile buildingTile = new ResourceTile();
+        buildingTile.sprite = building.GetComponent<SpriteRenderer>().sprite;
+        objectTilemap.SetTile(position, buildingTile);
+
+        ResourceTileData data = new ResourceTileData
+        {
+            buildingObject = building
+        };
+        objectDataMap[position] = data;
+
+    }
+    public bool checkIfAvailable(Vector3Int position)
+    {
+        return !objectDataMap.ContainsKey(position);
+    }
 }
-public struct ResourceTileData
+public class ResourceTileData
 {
-    public Resource resource;
-    public float efficiency;
-    public bool isOccupied;
-    public int miningLevel;
+    public Resource resource = null;
+    public float efficiency = 0;
+    public int miningLevel = 0;
+    public GameObject buildingObject = null;
 }

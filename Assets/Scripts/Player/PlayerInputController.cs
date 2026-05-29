@@ -80,7 +80,7 @@ public class PlayerInputController : MonoBehaviour
         {
             InformationPanel.instance.updateInformation($"Resource type: {tileData.resource.name}\nEfficiency: {tileData.efficiency} units");
         }
-        bool result = placementSystem.tryBuild(worldPos, inventory);
+        bool result = placementSystem.tryBuild(worldPos);
     }
     private void resolveDoubleTap()
     {

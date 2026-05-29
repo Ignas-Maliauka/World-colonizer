@@ -23,14 +23,13 @@ public class PlayerInventory : MonoBehaviour
     public bool addResource(Resource resource, int amount)
     {
         int index = resources.FindIndex(x => x == resource);
-        Debug.Log(resourceTab);
         if (index != -1)
         {
             resources[index].amount += amount;
             resourceTab.updateResources(resources);
             return true;
         }
-        else if (resources.Count! < 8)
+        else if (resources.Count < 8)
         {
             resources.Add(resource);
             resources.Last().amount = amount;
