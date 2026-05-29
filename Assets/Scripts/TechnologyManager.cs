@@ -83,7 +83,7 @@ public class TechnologyManager : NetworkBehaviour
         }
         if (!localPlayerObject.GetComponent<PlayerInventory>().hasResources(currentResearch.cost))
         {
-            Debug.Log("Not enough resources to unlock research.");
+            InformationPanel.instance.updateInformation("Not enough resources to unlock research.");
             return;
         }
         //deduct resources

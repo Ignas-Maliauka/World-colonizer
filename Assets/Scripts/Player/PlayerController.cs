@@ -51,7 +51,6 @@ public class PlayerController : NetworkBehaviour
     private void OnStateChanged(PlayerState previous, PlayerState current)
     {
         // Handle state change logic here
-        Debug.Log($"Player state changed from {previous} to {current}");
     }
 
 

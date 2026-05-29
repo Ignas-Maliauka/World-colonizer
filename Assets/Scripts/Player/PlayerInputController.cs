@@ -1,7 +1,8 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
 
 public class PlayerInputController : MonoBehaviour
@@ -10,7 +11,6 @@ public class PlayerInputController : MonoBehaviour
     [SerializeField] GameObject gameManager;
     [SerializeField] Tilemap tilemap;
     [SerializeField] GridPlacement placementSystem;
-    [SerializeField] PlayerInventory inventory;
 
     public PlayerInput playerInput;
 
@@ -22,7 +22,7 @@ public class PlayerInputController : MonoBehaviour
     private InputAction touchPositionAction;
 
     private bool initialized = false;
-
+    [SerializeField] private bool mouseOverUI;
     private void OnDisable()
     {
         if (touchAction != null)
@@ -33,6 +33,7 @@ public class PlayerInputController : MonoBehaviour
     }
     private void touchPressed(InputAction.CallbackContext context)
     {
+
         resolveTouch();
     }
     private void doubleTapPressed(InputAction.CallbackContext context)
@@ -57,7 +58,6 @@ public class PlayerInputController : MonoBehaviour
         doubleTapAction.performed += doubleTapPressed;
 
         playerController = GetComponent<PlayerController>();
-        inventory = GetComponent<PlayerInventory>();
         tilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
         initialized = true;
     }
@@ -67,24 +67,39 @@ public class PlayerInputController : MonoBehaviour
     }
     private void resolveTouch()
     {
-
         Vector2 touchPos = touchPositionAction.ReadValue<Vector2>();
+
+        if (IsPointerOverUI(touchPos))
+        {
+            return;
+        }
+
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(
                 new Vector3(touchPos.x, touchPos.y, -1)
         );
         Vector3Int cell = tilemap.WorldToCell(worldPos);
         ResourceTileData tileData;
         bool found = findClickedObject(cell, out tileData);
-
         if (found)
         {
-            InformationPanel.instance.updateInformation($"Resource type: {tileData.resource.name}\nEfficiency: {tileData.efficiency} units");
+            if (tileData.resource != null)
+            {
+                InformationPanel.instance.updateInformation($"Resource type: {tileData.resource.name}\nEfficiency: {tileData.efficiency} units");
+            }
+            else if (tileData.buildingObject != null)
+            {
+                gameManager.GetComponent<UiManager>().openResearch();
+            }
         }
         bool result = placementSystem.tryBuild(worldPos);
     }
     private void resolveDoubleTap()
     {
         Vector2 touchPos = touchPositionAction.ReadValue<Vector2>();
+        if (IsPointerOverUI(touchPos))
+        {
+            return;
+        }
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(
                 new Vector3(touchPos.x, touchPos.y, -1)
         );
@@ -93,23 +108,38 @@ public class PlayerInputController : MonoBehaviour
         bool found = findClickedObject(cell, out tileData);
         if (found)
         {
-            InformationPanel.instance.updateInformation($"Resource type: {tileData.resource.name}\nEfficiency: {tileData.efficiency} units");
-            playerController.beginMining(tileData);
+            if (tileData.resource != null)
+            {
+                InformationPanel.instance.updateInformation($"Resource type: {tileData.resource.name}\nEfficiency: {tileData.efficiency} units");
+                playerController.beginMining(tileData);
+            }
         }
+    }
+    private bool IsPointerOverUI(Vector2 screenPos)
+    {
+        PointerEventData eventData = new PointerEventData(EventSystem.current);
+        eventData.position = screenPos;
+
+        List<RaycastResult> results = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(eventData, results);
+
+        return results.Count > 0;
     }
     void Update()
     {
-        if (initialized == false)
-        {
+        if (!initialized)
             return;
-        }
+
         moveInput = moveAction.ReadValue<Vector2>();
-        
+
+        Vector2 touchPos = touchPositionAction.ReadValue<Vector2>();
+        mouseOverUI = IsPointerOverUI(touchPos);
     }
 
     private bool findClickedObject(Vector3Int cell, out ResourceTileData tileData)
     {
         bool found = false;
+
         found = gameManager.GetComponent<GridData>().objectDataMap.TryGetValue(cell, out tileData);
         if (found == true)
         {

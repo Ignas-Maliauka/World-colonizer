@@ -44,7 +44,8 @@ public class GridData : MonoBehaviour
             {
                 resource = tile.resource,
                 efficiency = tile.resourceEfficiency,
-                miningLevel = tile.miningLevel
+                miningLevel = tile.miningLevel,
+                buildingObject = null
             };
 
             dataMap[pos] = data;
@@ -102,19 +103,13 @@ public class GridData : MonoBehaviour
         }
         Vector3 worldPos = objectTilemap.GetCellCenterLocal(position);
 
-
-
-        // Spawn building
-        ResourceTile buildingTile = new ResourceTile();
-        buildingTile.sprite = building.GetComponent<SpriteRenderer>().sprite;
-        objectTilemap.SetTile(position, buildingTile);
+        GameObject spawnedBuilding = Instantiate(building, worldPos, Quaternion.identity);
 
         ResourceTileData data = new ResourceTileData
         {
-            buildingObject = building
+            buildingObject = spawnedBuilding
         };
         objectDataMap[position] = data;
-
     }
     public bool checkIfAvailable(Vector3Int position)
     {
