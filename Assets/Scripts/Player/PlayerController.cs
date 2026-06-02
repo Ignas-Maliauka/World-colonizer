@@ -73,7 +73,7 @@ public class PlayerController : NetworkBehaviour
 
     }
 
-    public void beginMining(ResourceTileData tileData)
+    public void beginMining(RuntimeTileData tileData)
     {
         float miningLevel = PlayerModifierManager.instance.getModifier(ModifierType.MiningLevel);
         if (miningLevel < tileData.miningLevel)
@@ -85,7 +85,7 @@ public class PlayerController : NetworkBehaviour
         float timeToMine = 1f / (PlayerModifierManager.instance.getModifier(ModifierType.MiningSpeed) * 0.02f * tileData.efficiency);
         uiManager.startProgressBar(timeToMine, () => onMiningProgressCallback(tileData));
     }
-    private void onMiningProgressCallback(ResourceTileData tileData)
+    private void onMiningProgressCallback(RuntimeTileData tileData)
     {
         playerInventory.addResource(tileData.resource, 1);
     }

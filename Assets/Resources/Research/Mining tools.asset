@@ -22,11 +22,9 @@ MonoBehaviour:
   - {fileID: 0}
   costList:
   - resource: {fileID: 11400000, guid: dd9b3e6a6377464488209a0a31edfd1f, type: 2}
-    amount: 10
+    amount: 1
   - resource: {fileID: 11400000, guid: f54efc59ca6c6ef459b08ff7fffc35c9, type: 2}
-    amount: 10
-  - resource: {fileID: 11400000, guid: dd9b3e6a6377464488209a0a31edfd1f, type: 2}
-    amount: 13
+    amount: 1
   image: {fileID: 0}
   researchTime: 0
   modifierType: 1

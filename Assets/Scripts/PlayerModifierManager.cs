@@ -26,7 +26,7 @@ public class PlayerModifierManager : MonoBehaviour
 
     public void addModifier(ModifierType modifierType, float modifierValue)
     {
-        modifiers[modifierType] = modifierValue;
+        modifiers.Add(modifierType, modifierValue);
     }
     public float getModifier(ModifierType modifierType)
     {

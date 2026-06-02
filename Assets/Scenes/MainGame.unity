@@ -29228,7 +29228,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049494755403896813, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: m_Name
-      value: Build Category Icon (5)
+      value: Upgrades
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 87854e6c985a7a1409fa0aa63cb64387, type: 3}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.a
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4649527002552323755, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: category
@@ -29741,7 +29753,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049494755403896813, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: m_Name
-      value: Build Category Icon (2)
+      value: Production
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 4d9f5500cb0c8c7459fde8967d78b544, type: 3}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.a
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4649527002552323755, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: category
@@ -29984,7 +30008,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049494755403896813, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: m_Name
-      value: Build Category Icon (7)
+      value: Power
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: df1d7685d5f57bd45b870cebfe678875, type: 3}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.a
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4649527002552323755, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: category
@@ -30477,7 +30513,35 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049494755403896813, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: m_Name
-      value: Build Category Icon (1)
+      value: Gathering
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a3f3ced0a447a6c418008c21be4c0820, type: 3}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4649527002552323755, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: category
@@ -30794,7 +30858,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049494755403896813, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: m_Name
-      value: Build Category Icon (6)
+      value: Worker
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1113bc5d0a0bb6043aacce756725c8f6, type: 3}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.a
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4649527002552323755, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: category
@@ -32506,7 +32582,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049494755403896813, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: m_Name
-      value: Build Category Icon (4)
+      value: Defense
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a361db5518e11884da129c04ac2a666b, type: 3}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.a
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4649527002552323755, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: category
@@ -33519,7 +33607,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049494755403896813, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: m_Name
-      value: Build Category Icon (3)
+      value: Logistics
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 89621e49fd417e14fabd8a76ad8f7e76, type: 3}
+    - target: {fileID: 1533155887262084365, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
+      propertyPath: m_Color.a
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4649527002552323755, guid: 9df6e141a00689547a18faeeedecef12, type: 3}
       propertyPath: category

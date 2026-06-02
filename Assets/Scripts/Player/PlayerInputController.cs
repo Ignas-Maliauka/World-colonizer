@@ -78,7 +78,7 @@ public class PlayerInputController : MonoBehaviour
                 new Vector3(touchPos.x, touchPos.y, -1)
         );
         Vector3Int cell = tilemap.WorldToCell(worldPos);
-        ResourceTileData tileData;
+        RuntimeTileData tileData;
         bool found = findClickedObject(cell, out tileData);
         if (found)
         {
@@ -104,7 +104,7 @@ public class PlayerInputController : MonoBehaviour
                 new Vector3(touchPos.x, touchPos.y, -1)
         );
         Vector3Int cell = tilemap.WorldToCell(worldPos);
-        ResourceTileData tileData;
+        RuntimeTileData tileData;
         bool found = findClickedObject(cell, out tileData);
         if (found)
         {
@@ -136,7 +136,7 @@ public class PlayerInputController : MonoBehaviour
         mouseOverUI = IsPointerOverUI(touchPos);
     }
 
-    private bool findClickedObject(Vector3Int cell, out ResourceTileData tileData)
+    private bool findClickedObject(Vector3Int cell, out RuntimeTileData tileData)
     {
         bool found = false;
 

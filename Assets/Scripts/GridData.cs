@@ -10,8 +10,8 @@ public class GridData : MonoBehaviour
     [SerializeField] private Tilemap objectTilemap;
 
 
-    public Dictionary<Vector3Int, ResourceTileData> groundDataMap = new Dictionary<Vector3Int, ResourceTileData>();
-    public Dictionary<Vector3Int, ResourceTileData> objectDataMap = new Dictionary<Vector3Int, ResourceTileData>();
+    public Dictionary<Vector3Int, RuntimeTileData> groundDataMap = new Dictionary<Vector3Int, RuntimeTileData>();
+    public Dictionary<Vector3Int, RuntimeTileData> objectDataMap = new Dictionary<Vector3Int, RuntimeTileData>();
 
 
     private void Start()
@@ -24,9 +24,9 @@ public class GridData : MonoBehaviour
 
     }
 
-    private Dictionary<Vector3Int, ResourceTileData> InitializeFromTilemap(Tilemap tilemap)
+    private Dictionary<Vector3Int, RuntimeTileData> InitializeFromTilemap(Tilemap tilemap)
     {
-        Dictionary<Vector3Int, ResourceTileData> dataMap = new Dictionary<Vector3Int, ResourceTileData>(); ;
+        Dictionary<Vector3Int, RuntimeTileData> dataMap = new Dictionary<Vector3Int, RuntimeTileData>(); ;
 
         BoundsInt bounds = tilemap.cellBounds;
 
@@ -35,12 +35,12 @@ public class GridData : MonoBehaviour
             if (!tilemap.HasTile(pos))
                 continue;
 
-            ResourceTile tile = tilemap.GetTile<ResourceTile>(pos);
+            TileModification tile = tilemap.GetTile<TileModification>(pos);
 
             if (tile == null || tile.resource == null)
                 continue;
 
-            ResourceTileData data = new ResourceTileData
+            RuntimeTileData data = new RuntimeTileData
             {
                 resource = tile.resource,
                 efficiency = tile.resourceEfficiency,
@@ -52,7 +52,7 @@ public class GridData : MonoBehaviour
         }
         return dataMap;
     }
-    private Dictionary<Vector3Int, ResourceTileData> recalculateAllTileEfficiency(Dictionary<Vector3Int, ResourceTileData> dataMap)
+    private Dictionary<Vector3Int, RuntimeTileData> recalculateAllTileEfficiency(Dictionary<Vector3Int, RuntimeTileData> dataMap)
     {
 
         Vector3Int[] directions = new Vector3Int[]
@@ -66,11 +66,11 @@ public class GridData : MonoBehaviour
                 new Vector3Int(1, -1, 0),
                 new Vector3Int(-1, -1, 0)
         };
-        Dictionary<Vector3Int, ResourceTileData> tempData = new Dictionary<Vector3Int, ResourceTileData>();
+        Dictionary<Vector3Int, RuntimeTileData> tempData = new Dictionary<Vector3Int, RuntimeTileData>();
         foreach (var entry in dataMap)
         {
             Vector3Int pos = entry.Key;
-            ResourceTileData data = entry.Value;
+            RuntimeTileData data = entry.Value;
 
             int neighborCount = 0;
 
@@ -105,7 +105,7 @@ public class GridData : MonoBehaviour
 
         GameObject spawnedBuilding = Instantiate(building, worldPos, Quaternion.identity);
 
-        ResourceTileData data = new ResourceTileData
+        RuntimeTileData data = new RuntimeTileData
         {
             buildingObject = spawnedBuilding
         };
@@ -116,7 +116,7 @@ public class GridData : MonoBehaviour
         return !objectDataMap.ContainsKey(position);
     }
 }
-public class ResourceTileData
+public class RuntimeTileData
 {
     public Resource resource = null;
     public float efficiency = 0;
