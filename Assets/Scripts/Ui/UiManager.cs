@@ -60,6 +60,7 @@ public class UiManager : MonoBehaviour
     public void closeAll()
     {
         gridSystem.changedBuildFocus();
+        gameObject.GetComponent<GameManager>().clearFocusBuild();
         //not the best implementation
         technologyManager.deselectedTechnology();
 

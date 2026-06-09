@@ -10,7 +10,27 @@
 * Technology tree - Mostly works, has tech effects and easy interchangability and creation.
 * Resource usage - Resources are used up for tech.
 * lobby system - not using lobby but direct connection
-
+* 
+# What needs to be done refined part 1
+* Tiles - Have more variety
+* Tiles - Have a single built map
+* Tiles - Have textures work properly
+* Tiles - Some should block movement
+* UI - Have UI design
+* Build menu - Better icons and more readability
+* Grid - Refine tilemap editor for easier usability
+* Player - Add more animations for different states
+* Player - Add more stats like health and death
+* Player - Add a way to attack
+* Enemies
+* Resource gathering - Add more effects
+* Resource gathering - Add more resources
+* Technology tree - Add more technologies and research options
+* Technology tree - Expand UI to be more user friendly and informative
+* Multiplayer - Add a way to play offline for single player
+* Multtiplayer - Sync more stuff together
+* Sound effects
+* Particle effects
 
 # Known Bugs
 * Client movement seems to be interpolated for itself?

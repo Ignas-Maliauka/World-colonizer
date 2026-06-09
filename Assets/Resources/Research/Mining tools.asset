@@ -28,5 +28,5 @@ MonoBehaviour:
   image: {fileID: 0}
   researchTime: 0
   modifierType: 1
-  modifierValue: 1
+  modifierValue: 2
   buildItem: {fileID: 0}

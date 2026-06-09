@@ -37,6 +37,15 @@ public class GameManager : MonoBehaviour
         }
         gridSystem.changedBuildFocus();
     }
+    public void clearFocusBuild()
+    {
+        if (selectedPanel != null)
+        {
+            selectedPanel.deselectPanel();
+        }
+        focusBuild = null;
+        selectedPanel = null;
+    }
     public void updateCategory(BuildCategoryPanel panel)
     {
         if (selectedCategory != panel.category)

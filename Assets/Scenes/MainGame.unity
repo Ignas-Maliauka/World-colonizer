@@ -526,7 +526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TechnologyManager
   ShowTopMostFoldoutHeaderGroup: 1
   buildingUnlockManager: {fileID: 86006597}
-  playerModifierManager: {fileID: 0}
+  playerModifierManager: {fileID: 86006598}
   technologyUiParent: {fileID: 612850917}
   researchButton: {fileID: 1806291155}
 --- !u!114 &86006597
