@@ -15,7 +15,7 @@
 * Tiles - Have more variety
 * Tiles - Have a single built map
 * Tiles - Have textures work properly
-* Tiles - Some should block movement
+* Tiles - Some should block movement | added a lot of stone tiles that block movement
 * UI - Have UI design
 * Build menu - Better icons and more readability
 * Grid - Refine tilemap editor for easier usability
