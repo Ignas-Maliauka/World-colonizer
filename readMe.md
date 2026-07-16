@@ -29,11 +29,11 @@
 * Technology tree - Expand UI to be more user friendly and informative
 * Multiplayer - Add a way to play offline for single player
 * Multtiplayer - Sync more stuff together
-* Sound effects
+* Sound effects - added some sound effect to clicking buttons
 * Particle effects
 
 # Known Bugs
-* Client movement seems to be interpolated for itself?
+* Client movement lags behind, Might be because no movement prediction
 * Network relay doesnt seem to catch incorrect player amount error
 
 # Notes

@@ -196,6 +196,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   currentState:
     m_InternalValue: 0
+  moveSpeed: 5
 --- !u!114 &-8823606911540295556
 MonoBehaviour:
   m_ObjectHideFlags: 0

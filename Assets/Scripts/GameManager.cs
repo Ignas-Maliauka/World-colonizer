@@ -13,9 +13,31 @@ public class GameManager : MonoBehaviour
     public GameObject buildPanel;
     private GameObject previousSelectedCategory;
     private GridPlacement gridSystem;
+
+    public float cycleTimer = 300;
+
+
+
+
     void Start()
     {
         gridSystem = GetComponent<GridPlacement>();
+    }
+    private void Update()
+    {
+        if (cycleTimer > 0)
+        {
+            cycleTimer -= Time.deltaTime;
+
+        }
+        else if(cycleTimer < 0){
+            startRaidCycle();
+        }
+    }
+    private void startRaidCycle()
+    {
+        cycleTimer = 0;
+        Debug.Log("Raid cycle started");
     }
     public void updateFocusBuild(BuildPanel panel)
     {

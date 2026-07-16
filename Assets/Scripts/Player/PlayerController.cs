@@ -7,10 +7,11 @@ using UnityEngine.Tilemaps;
 public class PlayerController : NetworkBehaviour
 {
     public NetworkVariable<PlayerState> currentState = new NetworkVariable<PlayerState>(PlayerState.Idle);
+    public float moveSpeed;
 
     private UiManager uiManager;
     private PlayerInventory playerInventory;
-
+    private Rigidbody2D playerRigidbody;
     public static GameObject LocalPlayer;
 
 
@@ -25,7 +26,7 @@ public class PlayerController : NetworkBehaviour
     private IEnumerator initialisation()
     {
         yield return new WaitUntil(() => FindFirstObjectByType<UiManager>() != null);
-
+        playerRigidbody = GetComponent<Rigidbody2D>();
         uiManager = FindFirstObjectByType<UiManager>();
         playerInventory = GetComponent<PlayerInventory>();
     }
@@ -56,7 +57,7 @@ public class PlayerController : NetworkBehaviour
 
     private void movePlayer(Vector2 moveInput)
     {
-        transform.Translate(moveInput * Time.deltaTime * 5f);
+        playerRigidbody.linearVelocity = moveInput * moveSpeed;
     }
     public void moveInputSet(Vector2 input)
     {
@@ -64,12 +65,12 @@ public class PlayerController : NetworkBehaviour
         {
             currentState.Value = PlayerState.Moving;
             interactionCancel();
-            movePlayer(input);
         }
         else if (currentState.Value == PlayerState.Moving)
         {
             currentState.Value = PlayerState.Idle;
         }
+        movePlayer(input);
 
     }
 

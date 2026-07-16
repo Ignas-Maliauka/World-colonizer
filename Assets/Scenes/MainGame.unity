@@ -20142,7 +20142,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 43
-      m_TileSpriteIndex: 0
+      m_TileSpriteIndex: 2
       m_TileMatrixIndex: 0
       m_TileColorIndex: 15
       m_TileObjectToInstantiateIndex: 65535
@@ -131903,12 +131903,12 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 3f4928e51c1502b43ac1980aac52b023, type: 2}
   m_TileSpriteArray:
-  - m_RefCount: 1
-    m_Data: {fileID: 1810609367, guid: 2267879e1d886a14fa93193853c3a6fc, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: -2128327928, guid: 9bbd64186c7212246a4418596d4e9423, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: -2128327928, guid: 9bbd64186c7212246a4418596d4e9423, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 1810609367, guid: 2267879e1d886a14fa93193853c3a6fc, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: -1885837631, guid: 9bbd64186c7212246a4418596d4e9423, type: 3}
   - m_RefCount: 2
@@ -140965,8 +140965,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   focusBuild: {fileID: 0}
   ghostBuildingPosition: {x: 0, y: 0, z: 0}
-  selectedCategory: 6
+  selectedCategory: 0
   buildPanel: {fileID: 1380810222}
+  cycleTimer: 300
 --- !u!114 &1865196533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142158,8 +142159,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 341b3ac8146917542aee20a6eed67052, type: 3}
+  m_Type: 2
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
