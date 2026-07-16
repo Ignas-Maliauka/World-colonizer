@@ -3,6 +3,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
+using static UnityEngine.ParticleSystem;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -13,6 +14,8 @@ public class PlayerController : NetworkBehaviour
     private PlayerInventory playerInventory;
     private Rigidbody2D playerRigidbody;
     public static GameObject LocalPlayer;
+    [SerializeField] private AudioClip resourceGatherClip;
+    [SerializeField] private ParticleSystem resourceGetParticle;
 
 
     public override void OnDestroy()
@@ -29,6 +32,7 @@ public class PlayerController : NetworkBehaviour
         playerRigidbody = GetComponent<Rigidbody2D>();
         uiManager = FindFirstObjectByType<UiManager>();
         playerInventory = GetComponent<PlayerInventory>();
+        resourceGetParticle = FindFirstObjectByType<ParticleSystem>();
     }
 
 
@@ -74,7 +78,7 @@ public class PlayerController : NetworkBehaviour
 
     }
 
-    public void beginMining(RuntimeTileData tileData)
+    public void beginMining(RuntimeTileData tileData, Vector3Int cell)
     {
         float miningLevel = PlayerModifierManager.instance.getModifier(ModifierType.MiningLevel);
         if (miningLevel < tileData.miningLevel)
@@ -84,10 +88,15 @@ public class PlayerController : NetworkBehaviour
         }
         currentState.Value = PlayerState.Interacting;
         float timeToMine = 1f / (PlayerModifierManager.instance.getModifier(ModifierType.MiningSpeed) * 0.02f * tileData.efficiency);
-        uiManager.startProgressBar(timeToMine, () => onMiningProgressCallback(tileData));
+        uiManager.startProgressBar(timeToMine, () => onMiningProgressCallback(tileData, cell));
     }
-    private void onMiningProgressCallback(RuntimeTileData tileData)
+    private void onMiningProgressCallback(RuntimeTileData tileData, Vector3Int cell)
     {
+        AudioSource.PlayClipAtPoint(resourceGatherClip, cell);
+        resourceGetParticle.transform.position = cell;
+        resourceGetParticle.textureSheetAnimation.SetSprite(0, tileData.resource.sprite);
+        resourceGetParticle.Play();
+
         playerInventory.addResource(tileData.resource, 1);
     }
 

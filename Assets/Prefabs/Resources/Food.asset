@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Food
   m_EditorClassIdentifier: Assembly-CSharp::Resource
   resourceName: Food
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: d2468228071a19b4da6ec747ff731d8f, type: 3}
   amount: 0

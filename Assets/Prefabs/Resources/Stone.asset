@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Resource
   resourceName: Stone
   sprite: {fileID: -2182124076254010665, guid: c0c76fdd340904440869d74049fcffe5, type: 3}
+  amount: 0

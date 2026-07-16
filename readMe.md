@@ -23,7 +23,7 @@
 * Player - Add more stats like health and death
 * Player - Add a way to attack
 * Enemies
-* Resource gathering - Add more effects
+* Resource gathering - Add more effects - added a sound effect and a fleeing particle effect of gathered resource
 * Resource gathering - Add more resources
 * Technology tree - Add more technologies and research options
 * Technology tree - Expand UI to be more user friendly and informative

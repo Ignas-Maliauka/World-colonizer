@@ -111,7 +111,7 @@ public class PlayerInputController : MonoBehaviour
             if (tileData.resource != null)
             {
                 InformationPanel.instance.updateInformation($"Resource type: {tileData.resource.name}\nEfficiency: {tileData.efficiency} units");
-                playerController.beginMining(tileData);
+                playerController.beginMining(tileData, cell);
             }
         }
     }
