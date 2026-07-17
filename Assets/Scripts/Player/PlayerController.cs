@@ -29,7 +29,7 @@ public class PlayerController : NetworkBehaviour
     private IEnumerator initialisation()
     {
         yield return new WaitUntil(() => FindFirstObjectByType<UiManager>() != null);
-        playerRigidbody = GetComponent<Rigidbody2D>();
+        
         uiManager = FindFirstObjectByType<UiManager>();
         playerInventory = GetComponent<PlayerInventory>();
         resourceGetParticle = FindFirstObjectByType<ParticleSystem>();
@@ -41,6 +41,8 @@ public class PlayerController : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        playerRigidbody = GetComponent<Rigidbody2D>();
+
         currentState.OnValueChanged += OnStateChanged;
         StartCoroutine(initialisation());
         if (IsOwner)

@@ -198,6 +198,7 @@ MonoBehaviour:
     m_InternalValue: 0
   moveSpeed: 5
   resourceGatherClip: {fileID: 8300000, guid: 724131bc8a7f34041bb9f1701f0cb58d, type: 3}
+  resourceGetParticle: {fileID: 0}
 --- !u!114 &-8823606911540295556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -407,5 +408,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 0.6, y: 1.5}
   m_EdgeRadius: 0
