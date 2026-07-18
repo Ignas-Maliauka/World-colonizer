@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [CreateAssetMenu(fileName = "NewResearch", menuName = "Research")]
 public class ResearchType : ScriptableObject
 {
-    [SerializeField, HideInInspector] private Hash128 guid;
+    [SerializeField] private Hash128 guid;
     public Hash128 Guid
     {
         get { return guid; }

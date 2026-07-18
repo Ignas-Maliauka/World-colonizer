@@ -15,12 +15,15 @@ MonoBehaviour:
   guid:
     serializedVersion: 2
     Hash: e17d5cd8bd462a74dba866f0a11c792a
-  researchCategry: 0
+  researchCategory: 0
   researchName: Third research
   researchDescription: 
-  researchPrerequisites:
-  - {fileID: 0}
+  researchPrerequisites: []
   costList:
   - resource: {fileID: 11400000, guid: 0125e6712f99ed14db834eaba7078c01, type: 2}
     amount: 0
+  image: {fileID: 0}
   researchTime: 0
+  modifierType: 2
+  modifierValue: 0
+  buildItem: {fileID: 0}

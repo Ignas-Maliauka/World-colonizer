@@ -15,6 +15,7 @@ public class TechnologyManager : NetworkBehaviour
     [Header("Related technology scripts")]
     public BuildingUnlockManager buildingUnlockManager;
     public PlayerModifierManager playerModifierManager;
+    public CreateTechnologyTree createTechnologyTree;
 
     [Header("UI References")]
     public GameObject technologyUiParent;
@@ -30,6 +31,7 @@ public class TechnologyManager : NetworkBehaviour
     {
         allResearch = new List<ResearchType>(Resources.LoadAll<ResearchType>("Research"));
         recalculateAvailableResearch();
+        createTechnologyTree.GenerateLayout(allResearch);
     }
     public override void OnNetworkDespawn()
     {
