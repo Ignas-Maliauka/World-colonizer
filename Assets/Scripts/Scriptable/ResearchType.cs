@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "NewResearch", menuName = "Research")]
 public class ResearchType : ScriptableObject
@@ -17,7 +16,7 @@ public class ResearchType : ScriptableObject
     public string researchDescription;
     public List<ResearchType> researchPrerequisites;
     public List<CostEntry> costList;
-    public Image image;
+    public Sprite image;
 
     private Dictionary<Resource, int> Cost;
     public Dictionary<Resource, int> cost
@@ -27,11 +26,11 @@ public class ResearchType : ScriptableObject
             if (Cost == null)
             {
                 Cost = new Dictionary<Resource, int>();
-                if(costList != null)
+                if (costList != null)
                 {
                     foreach (CostEntry entry in costList)
                     {
-                        if(entry.resource != null)
+                        if (entry.resource != null)
                         {
                             Cost[entry.resource] = entry.amount;
                         }

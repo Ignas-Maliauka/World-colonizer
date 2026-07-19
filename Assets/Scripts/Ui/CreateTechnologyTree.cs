@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CreateTechnologyTree : MonoBehaviour
 {
@@ -83,7 +84,10 @@ public class CreateTechnologyTree : MonoBehaviour
             Vector2 UiPosition = new Vector2(position.Value.x * 300, -1 * (position.Value.y * 300));
 
             GameObject instantiatedNode = Instantiate(researchBlockPrefab, nodePanel.transform);
-            instantiatedNode.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = position.Key.researchName;
+            instantiatedNode.GetComponent<ResearchNode>().research = position.Key;
+            instantiatedNode.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = position.Key.researchName;
+            instantiatedNode.transform.GetChild(0).GetComponent<Image>().sprite = position.Key.image;
+
             instantiatedNode.GetComponent<RectTransform>().pivot = new Vector2(0, 1f);
             instantiatedNode.GetComponent<RectTransform>().anchorMin = new Vector2(0, 1f);
             instantiatedNode.GetComponent<RectTransform>().anchorMax = new Vector2(0, 1f);
@@ -125,18 +129,8 @@ public class CreateTechnologyTree : MonoBehaviour
         Vector2 direction = end - start;
 
         lineRect.anchoredPosition = (start + end) / 2;
-
-        lineRect.sizeDelta = new Vector2(
-            direction.magnitude,
-            4
-        );
-
-        lineRect.localRotation =
-            Quaternion.Euler(
-                0,
-                0,
-                Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg
-            );
+        lineRect.sizeDelta = new Vector2(direction.magnitude, 8);
+        lineRect.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
     }
     private int GetDepth(ResearchType tech)
     {
