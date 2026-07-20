@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class ResearchCard : MonoBehaviour, IPointerClickHandler
+public class ResearchCard : MonoBehaviour
 {
     public ResearchType researchType;
     private TechnologyManager technologyManager;
@@ -28,8 +27,8 @@ public class ResearchCard : MonoBehaviour, IPointerClickHandler
         }
         researchCost.text = costString.TrimEnd(',', ' ');
     }
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        technologyManager.selectTechnologyControl(researchType);
-    }
+    //public void OnPointerClick(PointerEventData eventData)
+    //{
+    //    technologyManager.selectTechnologyControl(researchType);
+    //}
 }
