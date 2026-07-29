@@ -6,7 +6,7 @@ public class ResearchNode : MonoBehaviour, IPointerClickHandler
 {
     public ResearchType research;
     private TechnologyManager technologyManager;
-    private bool highlighted = false;
+    public bool researched = false;
     public Image highlightImage;
     private void Start()
     {
@@ -14,14 +14,18 @@ public class ResearchNode : MonoBehaviour, IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData eventData)
     {
-        technologyManager.selectTechnologyControl(this);
+        if (!researched)
+        {
+            technologyManager.selectTechnologyControl(this);
+        }
     }
     public void setHighlight(bool state)
     {
-
-        highlighted = state;
         highlightImage.enabled = state;
-
-
+    }
+    public void setResearchedState()
+    {
+        researched = true;
+        transform.GetComponent<Image>().color = Color.yellow;
     }
 }

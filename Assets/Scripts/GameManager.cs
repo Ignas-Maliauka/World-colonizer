@@ -10,7 +10,8 @@ public class GameManager : MonoBehaviour
     private BuildPanel selectedPanel;
     public Categories selectedCategory = Categories.None;
     private BuildCategoryPanel selectedCategoryPanel;
-    public GameObject buildPanel;
+    [SerializeField] private GameObject buildPanel;
+    [SerializeField] private GameObject buildInfoPanel;
     private GameObject previousSelectedCategory;
     private GridPlacement gridSystem;
 
@@ -30,7 +31,8 @@ public class GameManager : MonoBehaviour
             cycleTimer -= Time.deltaTime;
 
         }
-        else if(cycleTimer < 0){
+        else if (cycleTimer < 0)
+        {
             startRaidCycle();
         }
     }
@@ -47,12 +49,13 @@ public class GameManager : MonoBehaviour
             focusBuild = null;
             panel.deselectPanel();
         }
+        else if (selectedPanel != null)
+        {
+            selectedPanel.deselectPanel();
+        }
         else
         {
-            if (selectedPanel != null)
-            {
-                selectedPanel.deselectPanel();
-            }
+            updateInfoPanel(panel.buildData);
             selectedPanel = panel;
             focusBuild = panel.buildData;
             panel.selectPanel();
@@ -102,5 +105,17 @@ public class GameManager : MonoBehaviour
             Exception ex = new Exception("Category not found: " + category.ToString());
             Debug.LogException(ex);
         }
+    }
+    private void updateInfoPanel(BuildItem buildData)
+    {
+        buildInfoPanel.transform.Find("Build Name").GetComponent<TMPro.TMP_Text>().text = buildData.name;
+        buildInfoPanel.transform.Find("Build Description").GetComponent<TMPro.TMP_Text>().text = buildData.description;
+        buildInfoPanel.transform.Find("Build Cost").GetComponent<TMPro.TMP_Text>().text = "Cost: " + string.Join(", ", buildData.costList.ConvertAll(c => c.resource.resourceName + ": " + c.amount)); ;
+    }
+    private void updateInfoPanel()
+    {
+        buildInfoPanel.transform.Find("Build Name").GetComponent<TMPro.TMP_Text>().text = "";
+        buildInfoPanel.transform.Find("Build Description").GetComponent<TMPro.TMP_Text>().text = "";
+        buildInfoPanel.transform.Find("Build Cost").GetComponent<TMPro.TMP_Text>().text = "";
     }
 }

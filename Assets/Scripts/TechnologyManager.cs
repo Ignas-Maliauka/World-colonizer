@@ -55,7 +55,7 @@ public class TechnologyManager : NetworkBehaviour
         Debug.Log($"Research changed from {evt.PreviousValue} to {evt.Value}");
         Debug.Log($"Current unlocked research: {unlockedResearchId.Count}");
     }
-
+    //starts upon button click
     public void unlockResearch()
     {
         if (currentResearch == null)
@@ -106,6 +106,7 @@ public class TechnologyManager : NetworkBehaviour
 
         //unlock research
         unlockedResearchId.Add(currentResearch.Guid.ToString());
+        previousNodeCache.setResearchedState();
         deselectedTechnology();
 
     }
