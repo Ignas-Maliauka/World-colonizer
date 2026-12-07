@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class PlayerInputController : MonoBehaviour
@@ -11,6 +11,7 @@ public class PlayerInputController : MonoBehaviour
     [SerializeField] GameObject gameManager;
     [SerializeField] Tilemap tilemap;
     [SerializeField] GridPlacement placementSystem;
+    [SerializeField] private Animator animator;
 
     public PlayerInput playerInput;
 
@@ -132,10 +133,26 @@ public class PlayerInputController : MonoBehaviour
 
         moveInput = moveAction.ReadValue<Vector2>();
 
+
+
+        UpdateAnimation(moveInput);
+
         Vector2 touchPos = touchPositionAction.ReadValue<Vector2>();
         mouseOverUI = IsPointerOverUI(touchPos);
     }
-
+    private void UpdateAnimation(Vector2 moveInput)
+    {
+        animator.SetFloat("MoveX", moveInput.x);
+        animator.SetFloat("MoveY", moveInput.y);
+        if (moveInput == Vector2.zero)
+        {
+            animator.SetBool("Moving", false);
+        }
+        else
+        {
+            animator.SetBool("Moving", true);
+        }
+    }
     private bool findClickedObject(Vector3Int cell, out RuntimeTileData tileData)
     {
         bool found = false;
